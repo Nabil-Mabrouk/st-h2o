@@ -1,0 +1,40 @@
+# docker-compose.maintenance.yml — page de maintenance pour st-h2o.
+# (Chap 20/23, round sécurisation)
+#
+# PAS un override de docker-compose.yml (aucune fusion) : un fichier de
+# compose AUTONOME, invoqué SEUL (lifecycle-fleet.sh, shared_services) une
+# fois que `docker compose down` a arrêté le frontend/backend réels. Les deux
+# ne tournent JAMAIS en même temps — ils réclament les mêmes routes Traefik
+# (Host(`quantum-h2o.com`) et Host(`api.quantum-h2o.com`)), qu'un
+# seul jeu de conteneurs à la fois peut servir.
+#
+# Un seul conteneur statique (nginx, aucun build) sert la même page sur les
+# deux domaines : pendant une vraie coupure, le frontend ET l'API sont hors
+# service, pas la peine de distinguer les deux messages.
+#
+# Ne pas éditer à la main : modifier le template du générateur.
+services:
+  maintenance:
+    image: nginx:alpine
+    container_name: st-h2o_maintenance
+    restart: unless-stopped
+    volumes:
+      - ./maintenance/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      - proxy-net
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.maintenance-st-h2o-front.rule=Host(`quantum-h2o.com`)"
+      - "traefik.http.routers.maintenance-st-h2o-front.entrypoints=websecure"
+      - "traefik.http.routers.maintenance-st-h2o-front.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.maintenance-st-h2o-front.service=maintenance-st-h2o"
+      - "traefik.http.routers.maintenance-st-h2o-api.rule=Host(`api.quantum-h2o.com`)"
+      - "traefik.http.routers.maintenance-st-h2o-api.entrypoints=websecure"
+      - "traefik.http.routers.maintenance-st-h2o-api.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.maintenance-st-h2o-api.service=maintenance-st-h2o"
+      - "traefik.http.services.maintenance-st-h2o.loadbalancer.server.port=80"
+
+networks:
+  proxy-net:
+    external: true
+    name: proxy-net

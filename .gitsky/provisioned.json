@@ -1,0 +1,4 @@
+{
+  "database": "st_h2o",
+  "status": "skipped_no_postgres"
+}

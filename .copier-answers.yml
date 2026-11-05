@@ -1,0 +1,37 @@
+# Fichier géré par Copier — ne pas éditer à la main.
+# Il enregistre les réponses + la version du template (_commit, _src_path),
+# ce qui rend `copier update` possible (propagation des évolutions du template).
+_commit: 780d952
+_src_path: /opt/gitsky/gitsky-v2/src/generator
+branding:
+    font_family: Inter
+    primary_color: '#4F46E5'
+    primary_foreground: '#FFFFFF'
+data_models: []
+domain_routes: []
+fleet:
+    register: true
+landing:
+    blocks:
+    -   headline: Bienvenue
+        subhead: Une nouvelle idée à tester.
+        type: hero
+    -   cta: Rejoindre la liste
+        type: email_capture
+    skin: clean
+modules:
+    admin: true
+    agentic: true
+    analytics: true
+    i18n: true
+    leads: true
+    onboarding: true
+    security_middleware: true
+    tutorials: true
+    worker: true
+postgres_password: c73fed0f528732b84346a8cfc73685d9192151b00715ba10cbd4a4601b6395bbbdbc9484f59378a2834439504342d504f724e43ee04c21136bca4f0493f0239d
+project:
+    domain: quantum-h2o.com
+    name: st-h2o
+secret_key: 003bde1c4d2b95f40fc233ee9cc8c760533fe019351fbd5c6d28529f8cd245cca86056435c184c7b3da8c481da950a5e60752375b9f6e489302d24aed2c7ac02
+
