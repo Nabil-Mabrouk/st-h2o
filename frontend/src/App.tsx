@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { domainRoutes } from "./domain/routes";
 import Landing from "./pages/Landing";
 import Learn from "./pages/Learn";
 import Login from "./pages/Login";
@@ -14,7 +15,6 @@ import ProjectActions from "./pages/admin/ProjectActions";
 import Leads from "./pages/admin/Leads";
 import ProjectLeads from "./pages/admin/ProjectLeads";
 import Maintenance from "./pages/admin/Maintenance";
-import Analytics from "./pages/admin/Analytics";
 import Security from "./pages/admin/Security";
 import Users from "./pages/admin/Users";
 import Waitlist from "./pages/admin/Waitlist";
@@ -71,6 +71,8 @@ function AppShell() {
             <Route path="forgot-password" element={<ForgotPassword />} />
             <Route path="reset-password/:token" element={<ResetPassword />} />
             <Route path="change-password" element={<ChangePassword />} />
+            {/* Pages métier du projet (domain/routes.tsx, project-owned). */}
+            {domainRoutes}
             <Route element={<AdminRoute />}>
               <Route path="admin" element={<AdminLayout />}>
                 <Route index element={<Navigate to="fleet" replace />} />
@@ -83,7 +85,6 @@ function AppShell() {
                 <Route path="maintenance" element={<Maintenance />} />
                 <Route path="users" element={<Users />} />
                 <Route path="waitlist" element={<Waitlist />} />
-                <Route path="analytics" element={<Analytics />} />
                 <Route path="security" element={<Security />} />
               </Route>
             </Route>

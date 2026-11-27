@@ -5,11 +5,12 @@ en sécurité et ce qu'il ne faut jamais modifier directement. Régénéré à
 chaque `copier update` selon les modules réellement actifs — pas un
 document figé à tenir à jour à la main.
 
-**Règle générale** : `app/domain/models.py` et `app/domain/routers.py` sont
-le seul emplacement conçu pour votre code métier — ils survivent à
-`copier update` par construction (rien dans le template ne les régénère
-après le scaffold initial). Tout ce qui vit dans `app/modules/` ou
-`frontend/src/` (hors `frontend/src/landing-manifest.json`) est **châssis** :
+**Règle générale** : `app/domain/models.py` et `app/domain/routers.py` (backend)
+et `frontend/src/domain/routes.tsx` (pages) sont le seul emplacement conçu
+pour votre code métier — ils survivent à `copier update` par construction
+(rien dans le template ne les régénère après le scaffold initial). Tout ce
+qui vit dans `app/modules/` ou `frontend/src/` (hors
+`frontend/src/landing-manifest.json` et `frontend/src/domain/`) est **châssis** :
 partagé, réécrit/fusionné à chaque mise à jour du template. Éditer un
 fichier châssis directement, c'est accepter de résoudre un conflit de
 fusion à chaque `copier update` futur — parfois le bon choix, mais un choix
@@ -23,7 +24,8 @@ fusion à chaque `copier update` futur — parfois le bon choix, mais un choix
 **Étendre en sécurité** : aucun point d'extension dans ce module. Pour un
 écran ou un endpoint admin métier, ajoutez votre propre routeur dans
 `app/domain/routers.py` (monté automatiquement, Chap 9) et votre propre page
-React, plutôt que d'éditer `app/modules/admin/`.
+React, déclarée dans `frontend/src/domain/routes.tsx`, plutôt que d'éditer
+`app/modules/admin/`.
 
 **Ne touchez pas** : `app/modules/admin/*` — entièrement châssis.
 
@@ -44,20 +46,18 @@ survivent en pratique à un `copier update` (fusion à 3 voies tant que le
 template ne touche pas aux mêmes lignes), mais rien ne le garantit
 formellement comme pour `app/domain/`.
 
-## Analytics (`MODULE_ANALYTICS`)
 
-**Fournit** : suivi automatique des pages vues (IP hashée, pays, ville,
-chemin) via `app/modules/analytics/middleware.py`, agrégé par
-`app/modules/analytics/router.py` (endpoints admin `/world`, `/paths`,
-`/timeline`).
+## Mesure d'audience (Umami, châssis — toujours présent)
 
-**Étendre en sécurité** : aucun point d'extension — pas d'API d'événements
-personnalisés, pas de champ « type d'événement ». Le tracking est purement
-automatique (page vue / pays / jour), rien à appeler depuis votre code.
+**Fournit** : visiteurs, pays, pages vues, temps passé, via l'instance Umami
+partagée de la flotte (Chap 13). `frontend/src/components/analytics/UmamiTracker.tsx`
+charge le script quand `/health` expose la clé `umami` — c'est-à-dire quand
+l'opérateur a posé `UMAMI_SCRIPT_URL` et `UMAMI_WEBSITE_ID` dans `.env.local`
+sur le serveur. Rien à faire dans votre code.
 
-**Ne touchez pas** : `app/modules/analytics/*` — entièrement châssis. Un
+**Ne touchez pas** : `UmamiTracker.tsx` et son montage dans `main.tsx`. Un
 besoin d'événements personnalisés est un changement de châssis, à discuter
-avant de diverger plutôt qu'à patcher localement.
+avant de diverger.
 
 ## Onboarding (`MODULE_ONBOARDING`)
 

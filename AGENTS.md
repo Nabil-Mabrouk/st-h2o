@@ -27,6 +27,12 @@ accroc, quoi que vous ayez changé par ailleurs.
   `frontend/src/components/layout/Footer.tsx` — générés avec des valeurs
   par défaut minimales (Chap 24), à votre charge de les personnaliser
   (design, liens, marque).
+- `frontend/src/domain/routes.tsx` (et vos pages sous `frontend/src/domain/`)
+  — les routes de vos pages métier, équivalent frontend de
+  `app/domain/routers.py`. Jamais réécrit par `copier update`. N'ajoutez
+  **jamais** de route dans `frontend/src/App.tsx`, qui est châssis : déclarez
+  vos `<Route>` (chemins relatifs) dans le fragment `domainRoutes`, rendu
+  dans le shell du site (Navbar/Footer, redirection « mot de passe à changer »).
 - `frontend/src/pages/Landing.tsx` — l'assemblage de la page d'accueil
   (toujours affichée à `/`, quels que soient les modules actifs).
 - `frontend/src/landing.css` — le style de la landing **et** de `AppShell`
@@ -39,7 +45,16 @@ accroc, quoi que vous ayez changé par ailleurs.
 - `app/domain/models.py` et `app/domain/routers.py` — le seul emplacement
   conçu pour votre logique métier ; survit à `copier update` par
   construction (rien dans le template ne les régénère après le scaffold
-  initial).
+  initial). **Une inscription métier se nomme toujours
+  `POST /api/<nom>/register`** (un seul segment, ex. `/api/fynd/register`) :
+  c'est ce chemin que Traefik limite à 5 req/min par IP en production. Sous
+  un autre nom, la création de comptes ne serait limitée par rien.
+- `alembic/domain/versions/` — les migrations de vos modèles métier.
+  `create_all` ne tourne qu'en développement : sans migration, une table
+  métier n'existe **jamais** en production. Après chaque modification de
+  `app/domain/models.py` : `alembic -n domain revision --autogenerate -m "..."`,
+  relisez le script, puis poussez (le service `migrate` l'applique, en
+  dernier, après core et modules).
 - `app/domain/worker_cycle.py` (si `MODULE_WORKER` actif) — le cycle métier
   périodique (allocation, décisions, génération, etc.) ; le châssis
   (`app/modules/worker/`) fournit la boucle et l'arrêt propre, jamais la
@@ -84,6 +99,29 @@ Si vous avez touché `app/domain/` : ajoutez et lancez vos propres tests
 (`pytest`) — ce dossier n'a pas de suite de tests fournie par le template,
 c'est la vôtre à construire. Si vous avez touché `Dockerfile` ou
 `requirements.txt` : `docker compose build` en local avant de pousser.
+
+## Appels LLM — proxy partagé de la flotte
+
+Aucune clé de fournisseur (Anthropic, OpenAI, Groq…) dans ce projet : tout
+appel LLM passe par le `llm-proxy` partagé (LiteLLM, compatible OpenAI).
+
+- **Variables** (`.env.local`, posées par l'opérateur, jamais commitées) :
+  `LLM_PROXY_URL=http://llm-proxy:4000` et `LLM_PROXY_TOKEN` — un jeton
+  **propre à ce projet**, avec un budget et une liste de modèles autorisés,
+  émis par `shared_services/scripts/llm-proxy-keys.sh create-key`.
+- **Réseau** : le `backend` joint le proxy via `shared-services-net`, le
+  `worker` via `llm-net` (réseau où seul le proxy est branché). Même jeton,
+  donc même budget, pour les deux.
+- **Client** : appelez le proxy directement depuis `app/domain/` avec le SDK
+  `openai` ou `httpx` (`base_url=LLM_PROXY_URL`, `api_key=LLM_PROXY_TOKEN`).
+  `app/modules/agentic/llm_client.py` ne renvoie que du texte : ne l'utilisez
+  pas pour les `tools`/`tool_calls`.
+- **Modèles** : `GET /v1/models` avec le jeton du projet liste exactement les
+  modèles autorisés — c'est la source de vérité, n'en codez aucun en dur
+  sans l'y avoir vu.
+- **Coût et budget** : `GET /key/info` (même jeton) donne la dépense et le
+  budget restant ; budget épuisé = erreur HTTP 400 `budget_exceeded`, à
+  traiter comme un arrêt propre, pas comme une panne à réessayer.
 
 ## Contrat de déploiement
 

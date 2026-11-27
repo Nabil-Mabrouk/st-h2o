@@ -4,7 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import AcceptInvite from "./AcceptInvite";
 
-// Même mock passthrough que Analytics.test.tsx — voir son commentaire.
+// Même mock passthrough que AdminLayout.test.tsx — voir son commentaire.
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
@@ -84,5 +84,18 @@ describe("AcceptInvite", () => {
     await userEvent.click(screen.getByText("auth.invite.submit"));
 
     expect(await screen.findByText("auth.invite.error")).toBeInTheDocument();
+  });
+
+  it("affiche un message distinct si le service est inaccessible (erreur réseau)", async () => {
+    const fetchMock = vi.fn().mockRejectedValueOnce(new TypeError("network error"));
+    vi.stubGlobal("fetch", fetchMock);
+
+    renderAtToken();
+
+    await userEvent.type(screen.getByPlaceholderText("auth.invite.password"), "longenough1");
+    await userEvent.type(screen.getByPlaceholderText("auth.invite.confirm"), "longenough1");
+    await userEvent.click(screen.getByText("auth.invite.submit"));
+
+    expect(await screen.findByText("auth.invite.unavailable")).toBeInTheDocument();
   });
 });

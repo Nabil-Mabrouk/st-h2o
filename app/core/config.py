@@ -19,7 +19,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 # au même titre que le SEO.
 MODULE_FLAGS: tuple[str, ...] = (
     "module_admin",
-    "module_analytics",
     "module_onboarding",
     "module_tutorials",
     "module_security_middleware",
@@ -58,6 +57,12 @@ class Settings(BaseSettings):
     # URLs du sitemap et à la ligne Sitemap: de robots.txt. En dev on retombe
     # sur frontend_url ; la prod fournit le vrai domaine via l'environnement.
     site_url: str = "http://localhost:5173"
+    # Mesure d'audience Umami (Chap 13 §« Mesure d'Audience », service partagé
+    # Chap 18 §8). Opérateur, dans .env.local : URL du script de suivi
+    # (https://stats.<domaine fleet>/s.js) et identifiant du site créé dans
+    # Umami. Vides = aucun script chargé. Exposés au frontend par /health.
+    umami_script_url: str = ""
+    umami_website_id: str = ""
     # Langues indexées, la première étant la langue par défaut (sans préfixe
     # d'URL). Le sitemap n'émet des alternates hreflang que si module_i18n est
     # actif ET qu'au moins deux langues sont déclarées (Chap 10 §i18n).
@@ -105,7 +110,6 @@ class Settings(BaseSettings):
     # Catalogue de modules à plat (Chap 2) : chaque flag est un booléen
     # indépendant, False par défaut — aucun profil ne le pré-remplit.
     module_admin: bool = False
-    module_analytics: bool = False
     module_onboarding: bool = False
     module_tutorials: bool = False
     module_security_middleware: bool = False
@@ -122,6 +126,11 @@ class Settings(BaseSettings):
     # (module_worker uniquement). Défaut 1h — une valeur de configuration
     # arbitraire côté chassis, ajustable en .env sans rebuild.
     worker_interval_seconds: int = 3600
+
+    # Table de version de la chaîne Alembic `domain` (app/domain/). Réglable
+    # pour les projets qui avaient ajouté cette chaîne à la main sous un autre
+    # nom avant le châssis (ex. f-ynd : alembic_version_fynd).
+    domain_version_table: str = "alembic_version_domain"
 
     @model_validator(mode="after")
     def _forbid_default_secret_key_in_production(self) -> "Settings":
