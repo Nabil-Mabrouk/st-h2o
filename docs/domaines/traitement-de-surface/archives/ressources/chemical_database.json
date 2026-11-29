@@ -1,0 +1,79 @@
+{
+  "ions": [
+    { "symbol": "H+", "name": "Proton", "charge": 1, "molarMass": 1.008 },
+    { "symbol": "OH-", "name": "Hydroxyde", "charge": -1, "molarMass": 17.007 },
+    { "symbol": "Na+", "name": "Sodium", "charge": 1, "molarMass": 22.99 },
+    { "symbol": "Cl-", "name": "Chlorure", "charge": -1, "molarMass": 35.45 },
+    { "symbol": "SO4--", "name": "Sulfate", "charge": -2, "molarMass": 96.06 },
+    { "symbol": "NO3-", "name": "Nitrate", "charge": -1, "molarMass": 62.004 },
+    { "symbol": "PO4---", "name": "Phosphate", "charge": -3, "molarMass": 94.971 },
+    { "symbol": "Ni++", "name": "Nickel", "charge": 2, "molarMass": 58.693 },
+    { "symbol": "Zn++", "name": "Zinc", "charge": 2, "molarMass": 65.38 },
+    { "symbol": "Cu++", "name": "Cuivre", "charge": 2, "molarMass": 63.546 },
+    { "symbol": "Al+++", "name": "Aluminium", "charge": 3, "molarMass": 26.981 },
+    { "symbol": "F-", "name": "Fluorure", "charge": -1, "molarMass": 18.998 },
+    { "symbol": "BO3---", "name": "Borate", "charge": -3, "molarMass": 58.81 }
+  ],
+  "products": [
+    {
+      "name": "Acide Chlorhydrique 33%",
+      "density": 1.16,
+      "purity": 33.0,
+      "fds": "### Sécurité HCl\n- **Danger** : Corrosif. Provoque des brûlures de la peau et des lésions oculaires graves.\n- **EPI** : Lunettes de protection, gants en nitrile, tablier anti-acide.\n- **Stockage** : Conserver dans un endroit frais et ventilé. Ne pas stocker près des bases.",
+      "composition": [
+        { "ionSymbol": "H+", "coefficient": 1 },
+        { "ionSymbol": "Cl-", "coefficient": 1 }
+      ]
+    },
+    {
+      "name": "Acide Sulfurique 96%",
+      "density": 1.84,
+      "purity": 96.0,
+      "fds": "### Sécurité H2SO4\n- **Danger** : Très corrosif. Réagit violemment avec l'eau.\n- **Note** : Toujours verser l'acide dans l'eau, jamais l'inverse (risque de projections).\n- **EPI** : Visière faciale obligatoire lors des manipulations.",
+      "composition": [
+        { "ionSymbol": "H+", "coefficient": 2 },
+        { "ionSymbol": "SO4--", "coefficient": 1 }
+      ]
+    },
+    {
+      "name": "Soude Caustique 30%",
+      "density": 1.33,
+      "purity": 30.0,
+      "fds": "### Sécurité NaOH\n- **Danger** : Provoque de graves brûlures. Très basique (pH > 13).\n- **Secours** : En cas de contact, rincer abondamment à l'eau pendant 15 minutes.",
+      "composition": [
+        { "ionSymbol": "Na+", "coefficient": 1 },
+        { "ionSymbol": "OH-", "coefficient": 1 }
+      ]
+    },
+    {
+      "name": "Sulfate de Nickel (Solution 100g/L Ni)",
+      "density": 1.15,
+      "purity": 10.0,
+      "fds": "### Sécurité NiSO4\n- **Danger** : Cancérogène et allergisant cutané.\n- **Environnement** : Très toxique pour les organismes aquatiques.",
+      "composition": [
+        { "ionSymbol": "Ni++", "coefficient": 1 },
+        { "ionSymbol": "SO4--", "coefficient": 1 }
+      ]
+    },
+    {
+      "name": "Acide Borique (Cristaux)",
+      "density": 1.43,
+      "purity": 99.0,
+      "fds": "### Sécurité H3BO3\n- **Rôle** : Tampon de pH dans les bains de Nickel.\n- **Danger** : Toxique pour la reproduction (CMR).",
+      "composition": [
+        { "ionSymbol": "H+", "coefficient": 3 },
+        { "ionSymbol": "BO3---", "coefficient": 1 }
+      ]
+    },
+    {
+      "name": "Acide Nitrique 68%",
+      "density": 1.41,
+      "purity": 68.0,
+      "fds": "### Sécurité HNO3\n- **Danger** : Oxydant puissant et corrosif.\n- **Réaction** : Peut provoquer l'inflammation de matières combustibles.",
+      "composition": [
+        { "ionSymbol": "H+", "coefficient": 1 },
+        { "ionSymbol": "NO3-", "coefficient": 1 }
+      ]
+    }
+  ]
+}
