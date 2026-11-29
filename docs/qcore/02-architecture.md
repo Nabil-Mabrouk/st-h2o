@@ -56,13 +56,15 @@ app/domain/
     results.py             RunResult, Diagnostic, Check, statuts
     registry.py            registre des domaines
     service.py             CRUD, révision, exécution des runs
+    seed.py                chargement idempotent d'une bibliothèque partagée (JSON)
     api.py                 APIRouter /api/qcore
   <domaine>/               un dossier par domaine (voir docs/domaines/)
     __init__.py            DOMAIN = DomainDefinition(...)
     lexicon.py             LEXICON = [...]
     manifest.py  solver.py  …
 
-alembic/domain/versions/   migrations des tables qc_*
+alembic/domain/versions/   migrations des tables qc_* (0001_qcore_initial)
+scripts/seed_qcore_library.py   charge une bibliothèque partagée depuis un JSON
 tests/domain/qcore/        tests du noyau (qcore 8)
 tests/domain/<domaine>/    tests de chaque domaine
 

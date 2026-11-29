@@ -16,7 +16,7 @@ l'application de ce dépôt (st-h2o).
 | Partie | Statut |
 |---|---|
 | Spécification (chapitres 1 à 7) | Base à valider par un spécialiste procédé |
-| Réalisation (chapitres 8 à 11) | Moteur réalisé (phase 2) : T1 à T13 passent. Décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
+| Réalisation (chapitres 8 à 11) | Moteur réalisé (phase 2), API et persistance (phase 3) : T1 à T13 passent, T2 aussi par l'API. Décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
 
 Les mots **doit**, **devrait** et **à confirmer** désignent une exigence, une
 recommandation, et un point que les sources ne permettent pas de trancher.

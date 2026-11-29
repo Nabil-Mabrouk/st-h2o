@@ -43,8 +43,11 @@ app/domain/<domaine>/
   liste ses constantes dans `inputs`.
 - Le domaine s'enregistre dans `app/domain/routers.py` :
   `registry.register(<domaine>.DOMAIN)`.
-- Une bibliothèque initiale se charge avec `scripts/seed_qcore_library.py
-  <domaine> <fichier.json>` (upsert idempotent, éléments partagés).
+- Une bibliothèque initiale se charge avec `python -m
+  scripts.seed_qcore_library <fichier.json>` : le fichier porte `domain_id`,
+  `source` et `libraries` (format dans `qcore/seed.py`). Le chargement est
+  idempotent (mise à jour par clé), les éléments sont partagés et leurs
+  propriétés validées contre le manifeste.
 - Les tables restent celles de qcore : un domaine n'ajoute pas de table. S'il
   en a vraiment besoin, il faut le justifier dans la documentation du domaine
   et ajouter une migration.

@@ -152,6 +152,7 @@ Il ne lève jamais d'exception vers le solveur : il renvoie un diagnostic.
 | `ILL_CONDITIONED` | error | no_solution | `balance`, `transport` |
 | `RESIDUAL_OUT_OF_TOLERANCE` | error | no_solution | `balance`, `transport` |
 | `UNDETERMINED_VALUE` | info | — | `transport` |
+| `ENGINE_ERROR` | error | error | Service : exception imprévue du solveur, trace dans les logs, message générique |
 | `FIELD_IGNORED` | info | (hypothèse) | `computed` |
 
 Les messages de qcore sont génériques, par exemple « le nœud *N* ne peut

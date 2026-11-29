@@ -1,0 +1,41 @@
+{
+  "domain_id": "surface_treatment",
+  "source": "QuantumH2O, archives/ressources/chemical_database.json, corrigé selon le §8.7 (2026-11-29)",
+  "libraries": {
+    "ions": [
+      {"key": "H+", "name": "Proton", "properties": {"charge": 1, "molar_mass": 1.008, "conservative": false}},
+      {"key": "OH-", "name": "Hydroxyde", "properties": {"charge": -1, "molar_mass": 17.007, "conservative": false}},
+      {"key": "Na+", "name": "Sodium", "properties": {"charge": 1, "molar_mass": 22.99, "conservative": true}},
+      {"key": "Cl-", "name": "Chlorure", "properties": {"charge": -1, "molar_mass": 35.45, "conservative": true}},
+      {"key": "SO4--", "name": "Sulfate", "properties": {"charge": -2, "molar_mass": 96.06, "conservative": true}},
+      {"key": "NO3-", "name": "Nitrate", "properties": {"charge": -1, "molar_mass": 62.004, "conservative": true}},
+      {"key": "PO4---", "name": "Phosphate", "properties": {"charge": -3, "molar_mass": 94.971, "conservative": true}},
+      {"key": "Ni++", "name": "Nickel", "properties": {"charge": 2, "molar_mass": 58.693, "conservative": true}},
+      {"key": "Zn++", "name": "Zinc", "properties": {"charge": 2, "molar_mass": 65.38, "conservative": true}},
+      {"key": "Cu++", "name": "Cuivre", "properties": {"charge": 2, "molar_mass": 63.546, "conservative": true}},
+      {"key": "Al+++", "name": "Aluminium", "properties": {"charge": 3, "molar_mass": 26.981, "conservative": true}},
+      {"key": "F-", "name": "Fluorure", "properties": {"charge": -1, "molar_mass": 18.998, "conservative": true}},
+      {"key": "B", "name": "Bore total", "properties": {"charge": 0, "molar_mass": 10.81, "conservative": true}}
+    ],
+    "products": [
+      {"key": "HCL_33", "name": "Acide chlorhydrique 33 %",
+       "properties": {"density": 1.16, "purity": 0.33, "molar_mass": 36.46},
+       "components": [{"child": "H+", "coefficient": 1}, {"child": "Cl-", "coefficient": 1}]},
+      {"key": "H2SO4_96", "name": "Acide sulfurique 96 %",
+       "properties": {"density": 1.84, "purity": 0.96, "molar_mass": 98.08},
+       "components": [{"child": "H+", "coefficient": 2}, {"child": "SO4--", "coefficient": 1}]},
+      {"key": "NAOH_30", "name": "Soude caustique 30 %",
+       "properties": {"density": 1.33, "purity": 0.30, "molar_mass": 40.00},
+       "components": [{"child": "Na+", "coefficient": 1}, {"child": "OH-", "coefficient": 1}]},
+      {"key": "HNO3_68", "name": "Acide nitrique 68 %",
+       "properties": {"density": 1.41, "purity": 0.68, "molar_mass": 63.01},
+       "components": [{"child": "H+", "coefficient": 1}, {"child": "NO3-", "coefficient": 1}]},
+      {"key": "H3BO3", "name": "Acide borique (cristaux)",
+       "properties": {"density": 1.43, "purity": 0.99, "molar_mass": 61.83},
+       "components": [{"child": "B", "coefficient": 1}]}
+    ]
+  },
+  "excluded": [
+    {"name": "Sulfate de Nickel (Solution 100g/L Ni)", "reason": "Définition ambiguë (solution à 100 g/L de Ni, pureté 10 %) : à valider avant d'entrer dans la bibliothèque partagée (§8.7)."}
+  ]
+}

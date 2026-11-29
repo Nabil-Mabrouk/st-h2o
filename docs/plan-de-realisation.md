@@ -46,18 +46,21 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 
 ## Phase 3 — Persistance et API
 
-- [ ] `qcore/models.py`, importé par `app/domain/models.py`.
-- [ ] Migration `alembic -n domain revision --autogenerate -m "qcore: tables
-      initiales"`, relue, testée en montée et en descente sur SQLite et
-      PostgreSQL.
-- [ ] `qcore/validation.py`, `schemas.py`, `service.py` (CRUD, révision,
+- [x] `qcore/models.py`, importé par `app/domain/models.py`.
+- [x] Migration `alembic -n domain revision --autogenerate -m "qcore: tables
+      initiales"` (`0001_qcore_initial`), relue, testée en montée et en
+      descente sur SQLite et PostgreSQL 16.3.
+- [x] `qcore/validation.py`, `schemas.py`, `service.py` (CRUD, révision,
       `PATCH` groupé, `load_model`, `input_hash`, runs par `execution.execute`),
       `api.py`.
-- [ ] `app/domain/routers.py` : enregistrement de TS et export de
+- [x] `app/domain/routers.py` : enregistrement de TS et export de
       `qcore_router`.
-- [ ] `surface_treatment/data/chemical_library.json`, corrigé selon le §8.7,
-      et `scripts/seed_qcore_library.py`.
-- [ ] Tests : API de qcore avec le domaine `demo` ; bout en bout TS (§11.4).
+- [x] `surface_treatment/data/chemical_library.json`, corrigé selon le §8.7,
+      `qcore/seed.py` et `scripts/seed_qcore_library.py`.
+- [x] Tests : API de qcore avec le domaine `demo` ; bout en bout TS (§11.4).
+      404 tests, sur SQLite et sur PostgreSQL (`TEST_DATABASE_URL`).
+- [ ] Sur le serveur, après le déploiement : charger la bibliothèque initiale
+      (commande au §8.7 du domaine).
 
 **Sortie** : T2 passe par l'API. `migrate` crée les tables `qc_*`.
 `GET /health` est inchangé.

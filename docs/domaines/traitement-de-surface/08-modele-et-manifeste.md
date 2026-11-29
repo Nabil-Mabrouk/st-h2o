@@ -143,9 +143,15 @@ masse molaire est absente, elle est calculée, avec l'hypothèse
 d'espèce par mol de matière active.
 
 **Bibliothèque initiale** : `surface_treatment/data/chemical_library.json`,
-issue de `archives/ressources/chemical_database.json` et chargée par
-`scripts/seed_qcore_library.py surface_treatment …`. Corrections à apporter
-avant le chargement :
+issue de `archives/ressources/chemical_database.json` et chargée sur le
+serveur par :
+
+```
+docker compose exec backend python -m scripts.seed_qcore_library app/domain/surface_treatment/data/chemical_library.json
+```
+
+Elle contient 13 espèces et 5 produits (`HCL_33`, `H2SO4_96`, `NAOH_30`,
+`HNO3_68`, `H3BO3`). Corrections appliquées :
 
 | Donnée de l'archive | Problème | Traitement |
 |---|---|---|
@@ -153,8 +159,8 @@ avant le chargement :
 | Pas de masse molaire de produit | Indispensable à la conversion | HCl 36,46 ; H₂SO₄ 98,08 ; NaOH 40,00 ; NiSO₄ 154,76 ; HNO₃ 63,01 ; H₃BO₃ 61,83 g/mol. |
 | H⁺ et OH⁻ | Non conservatifs | `conservative = false`. |
 | Acide borique → 3 H⁺ + BO₃³⁻ | Spéciation incorrecte | Suivi comme bore total (`B`, 10,81 g/mol, ν = 1) **[D-06]**. |
-| « Sulfate de Nickel (Solution 100 g/L Ni) », pureté 10 % | Définition ambiguë | Marqué `à valider`, exclu de la bibliothèque partagée. |
-| Textes des FDS | Encodage dégradé | Conversion en UTF-8 ; seule la référence est conservée. |
+| « Sulfate de Nickel (Solution 100 g/L Ni) », pureté 10 % | Définition ambiguë | Exclu de la bibliothèque partagée ; listé dans `excluded` du fichier, à valider. |
+| Textes des FDS | Encodage dégradé, aucune référence de document | Non repris ; `sds_reference` reste à renseigner. La provenance est dans `source`. |
 
 ## 8.8 Vues
 

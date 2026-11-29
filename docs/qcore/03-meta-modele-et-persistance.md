@@ -56,7 +56,9 @@ système), `properties` (`JSON`).
 (FK nullable ; `NULL` désigne un élément partagé, géré par un
 administrateur), `key` (identifiant métier, unique par `(domain_id,
 library_id, owner_id)`), `name`, `properties` (`JSON`), `source` (`Text`,
-provenance de la donnée).
+provenance de la donnée). PostgreSQL considère deux `NULL` comme distincts :
+l'unicité des clés **partagées** est donc garantie par le service, pas par la
+contrainte.
 
 **`qc_compositions`** : `parent_id` et `child_id` (FK `qc_library_items`,
 cascade sur le parent, restreinte sur l'enfant), `coefficient` (`Float`),
@@ -67,7 +69,7 @@ cascade sur le parent, restreinte sur l'enfant), `coefficient` (`Float`),
 | Colonne | Contenu |
 |---|---|
 | `project_id` | FK, cascade |
-| `created_by` | FK `users.id` |
+| `created_by` | FK `users.id`, nullable (`SET NULL` si l'utilisateur est supprimé) |
 | `domain_id`, `engine_version` | Domaine et version du moteur |
 | `revision`, `input_hash` | Révision de l'étude au lancement, empreinte des entrées |
 | `status`, `duration_ms` | Statut du run, durée du calcul |
@@ -75,20 +77,36 @@ cascade sur le parent, restreinte sur l'enfant), `coefficient` (`Float`),
 | `result` | `JSON` : `RunResult` complet |
 
 Les tables sont déclarées dans `qcore/models.py`, importé par
-`app/domain/models.py`. Alembic (`alembic/domain/env.py`) et le `create_all`
-de développement les voient donc sans réglage supplémentaire.
+`app/domain/models.py`. `qcore/models.py` importe aussi `app.core.models`,
+pour que la table `users`, cible des clés étrangères, soit connue de la
+chaîne `domain`. Alembic (`alembic/domain/env.py`) et le `create_all` de
+développement les voient donc sans réglage supplémentaire.
+
+Migration initiale : `alembic/domain/versions/0001_qcore_initial.py`
+(autogénérée, relue, testée en montée et en descente sur SQLite et
+PostgreSQL 16.3 ; `alembic -n domain check` ne détecte aucun écart). Les
+clés étrangères portent `ON DELETE` (`CASCADE`, `RESTRICT`, `SET NULL`) pour
+PostgreSQL, mais le service supprime explicitement les enfants d'une étude :
+le comportement ne dépend pas de l'activation des clés étrangères sous
+SQLite.
 
 ## 3.3 Règles d'intégrité
 
 - **Isolation** : toute lecture et toute écriture sont filtrées par
   `owner_id`. Une ressource d'une autre personne renvoie 404.
 - **Suppression référencée** : supprimer un nœud encore utilisé par une
-  liaison ou une étape, ou un élément de bibliothèque utilisé par une
-  composition ou une étude, renvoie 409 avec la liste des références. Rien
-  n'est supprimé implicitement.
+  liaison ou une étape, un système qui contient encore des nœuds ou des
+  séquences, ou un élément de bibliothèque utilisé par une composition ou une
+  étude, renvoie 409 avec la liste des références
+  (`detail.references = [{kind, id, …}]`). Rien n'est supprimé implicitement.
+  Supprimer une étude supprime tout son contenu et ses runs.
 - **Ordre** : l'ordre des nœuds d'un système et celui des étapes d'une
   séquence sont indépendants. Réordonner l'un ne modifie jamais l'autre.
-- **Concurrence** : toute écriture accepte `expected_revision`. Si la
-  révision ne correspond plus, la réponse est 409 et rien n'est écrit.
+- **Concurrence** : toute écriture sur une étude accepte le paramètre de
+  requête `expected_revision`. Si la révision ne correspond plus, la réponse
+  est 409 (`detail = {message, expected, current}`) et rien n'est écrit.
+- **Nœud et système** : un nœud d'un type `in_system` a un `system_id` du même
+  projet ; un nœud hors système n'en a pas (422 sinon). Au plus 500 nœuds par
+  étude.
 - **Absent ≠ zéro** : une propriété non renseignée est absente du JSON.
   Recevoir `null` supprime la clé.

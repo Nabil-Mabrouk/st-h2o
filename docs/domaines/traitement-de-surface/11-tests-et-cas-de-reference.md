@@ -18,7 +18,7 @@ tests/domain/surface_treatment/
                                  excès, déficit, qualité de l'eau, enrichissement d'un bain)
   test_reference_cases.py        T1 à T13 (§11.2)
   test_properties.py             propriétés sur des lignes générées (§11.3)
-  test_api_end_to_end.py         §11.4                                          (phase 3)
+  test_api_end_to_end.py         §11.4 ; évaporation calculée par l'API ; chargement de la bibliothèque initiale
 ```
 
 Lancement : `pytest tests/domain -q`.
@@ -202,8 +202,14 @@ verrait ici, même si les briques sont justes.
 On crée par l'API une étude T2 complète (ligne, bacs, source, réseau,
 liaisons, gamme), on lance le calcul et on retrouve les valeurs de T2 dans le
 run. C'est la garantie qu'aucune donnée ne se perd entre la base et le moteur
-(défaut n° 3, §9.12). Le test vérifie aussi que la modification d'un produit
-utilisé rend le run périmé.
+(défaut n° 3, §9.12). Le test vérifie aussi :
+
+- que la valeur d'évaporation affichée par `GET /projects/{pid}` est celle
+  du run ;
+- que la modification d'un élément de bibliothèque utilisé rend le run
+  périmé, et qu'il ne peut plus être supprimé (409) ;
+- que la bibliothèque initiale se charge deux fois sans doublon, exclut le
+  produit à valider, et sert un calcul (soude à 30 %, 100 mL/L).
 
 ## 11.5 Règle
 

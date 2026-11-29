@@ -7,7 +7,8 @@ cas abstraits et un domaine de démonstration propre aux tests.
 
 ```
 tests/domain/qcore/
-  conftest.py              client ASGI + SQLite en mémoire, fabriques d'utilisateurs
+  (tests/conftest.py)      fixture `api` : application réelle, base SQLite jetable
+                           (ou TEST_DATABASE_URL), utilisateurs de test avec jeton
   demo_domain.py           domaine minimal « demo » (2 types de nœuds, 1 type de liaison,
                            1 champ calculé a×b, solveur = balance + transport)
   test_manifest_registry.py  cohérence (qcore 4.3), registre, solveur demo, input_hash, statuts
@@ -17,11 +18,18 @@ tests/domain/qcore/
   test_transport.py        B6 à B10 (§8.2)
   test_properties.py       propriétés sur des réseaux générés (§8.2)
   test_execution.py        execute, champs requis, exigences conditionnelles et diagnostics des champs calculés
-  test_validation.py       règles du qcore 4.4                              (phase 3)
-  test_api_projects.py     CRUD, isolation, révision, suppressions, PATCH groupé  (phase 3)
-  test_api_runs.py         run, input_hash, is_current, péremption via la bibliothèque (phase 3)
+  test_validation.py       règles du qcore 4.4
+  test_api_projects.py     CRUD, isolation, révision, suppressions, PATCH groupé, liaisons, ordre et étapes
+  test_api_runs.py         run, input_hash, is_current, erreur du moteur ; bibliothèque : droits, visibilité,
+                           compositions, suppression référencée
   test_architecture.py     §8.3
   test_vocabulary.py       §8.3
+```
+
+Pour rejouer toute la suite sur PostgreSQL (base jetable, migrée ou vide) :
+
+```
+TEST_DATABASE_URL=postgresql+asyncpg://user:pass@127.0.0.1:55432/test pytest tests/domain -q
 ```
 
 ## 8.2 Cas abstraits

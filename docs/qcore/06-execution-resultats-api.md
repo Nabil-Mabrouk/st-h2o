@@ -114,11 +114,40 @@ sont déclarées dans `qcore/api.py` (`qcore_router`).
 | `POST /domains/{d}/libraries/{lib}/items` | Élément personnel ; `shared: true` exige `require_admin` |
 | `PATCH`/`DELETE /library-items/{iid}` | Propriétaire, ou administrateur pour un élément partagé |
 
+Conventions :
+
+- Toute écriture sur une étude accepte `?expected_revision=N` et renvoie la
+  nouvelle `revision` dans sa réponse.
+- `POST /projects` et `PATCH /projects/{pid}` renvoient l'étude complète,
+  comme `GET /projects/{pid}`, qui contient aussi `input_hash` (empreinte
+  actuelle) et `last_run` (résumé, avec `is_current`).
+- Un nœud renvoyé contient `computed` : `{champ: ResolvedValue}` (qcore 4.6).
+- Un run renvoyé contient son résumé (`id`, `status`, `revision`,
+  `engine_version`, `input_hash`, `duration_ms`, `is_current`), `result` (le
+  `RunResult`, dont `meta` porte `engine_version`, `domain_version`,
+  `input_hash`, `revision`, `duration_ms`) et `inputs` (le `ProjectModel`
+  figé, champs calculés résolus). La liste des runs ne renvoie que les
+  résumés.
+- Une exception du solveur donne un run `error` (`ENGINE_ERROR`), jamais une
+  réponse 500.
+- Un élément de bibliothèque renvoyé : `id`, `key`, `name`, `shared`,
+  `properties`, `source`, `components = [{child_id, coefficient,
+  properties}]`. Les composants d'un élément `compound` appartiennent à sa
+  `component_library` et sont visibles de l'utilisateur ; un coefficient est
+  strictement positif.
+
 Codes d'erreur :
 
-- 404 : ressource d'une autre personne ;
-- 409 : révision périmée ou suppression référencée ;
-- 422 : validation, avec `loc` pointant sur le champ.
+- 401 : non connecté ;
+- 403 : écriture sur la bibliothèque partagée sans être administrateur ;
+- 404 : ressource d'une autre personne, ou domaine, bibliothèque inconnus ;
+- 409 : révision périmée, suppression référencée, clé de bibliothèque déjà
+  prise ;
+- 422 : validation, au format de FastAPI : `detail = [{loc, msg, type}]`,
+  avec `loc` pointant sur le champ (par exemple
+  `["properties", "<champ calculé>", "mode"]` ou `["body", 1, "properties", "x"]`
+  pour le deuxième élément d'un `PATCH` groupé). Toutes les erreurs d'une
+  requête sont renvoyées ensemble.
 
 ## 6.6 Droits
 
