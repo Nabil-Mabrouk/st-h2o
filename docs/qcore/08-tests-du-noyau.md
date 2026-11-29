@@ -16,6 +16,7 @@ tests/domain/qcore/
   test_balance.py          B1 à B5 (§8.2)
   test_transport.py        B6 à B10 (§8.2)
   test_properties.py       propriétés sur des réseaux générés (§8.2)
+  test_execution.py        execute, champs requis, exigences conditionnelles et diagnostics des champs calculés
   test_validation.py       règles du qcore 4.4                              (phase 3)
   test_api_projects.py     CRUD, isolation, révision, suppressions, PATCH groupé  (phase 3)
   test_api_runs.py         run, input_hash, is_current, péremption via la bibliothèque (phase 3)

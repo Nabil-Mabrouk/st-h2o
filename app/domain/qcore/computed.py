@@ -31,8 +31,13 @@ class ComputedContext:
 @dataclass
 class ComputedResult:
     value: float | None
+    # Données manquantes constatées par la fonction elle-même (exigence
+    # conditionnelle) ; la valeur résolue est alors None.
+    missing: list[str] = field(default_factory=list)
     assumptions: list[str] = field(default_factory=list)
-    warnings: list[Diagnostic] = field(default_factory=list)
+    # Avertissements et informations (jamais d'erreur), sans refs : qcore
+    # ajoute la référence du champ.
+    diagnostics: list[Diagnostic] = field(default_factory=list)
     inputs: dict[str, Any] = field(default_factory=dict)
 
 
@@ -78,11 +83,15 @@ def resolve_field(
     if missing:
         return ResolvedValue(value=None, unit=decl.unit, origin="computed", missing=missing)
     out = fn(ctx)
+    if any(d.severity == "error" for d in out.diagnostics):
+        raise ComputedFieldError(f"{decl.id} : une fonction de calcul ne renvoie pas d'erreur")
     return ResolvedValue(
-        value=None if out.value is None else float(out.value),
+        value=None if out.value is None or out.missing else float(out.value),
         unit=decl.unit,
         origin="computed",
+        missing=list(out.missing),
         assumptions=list(out.assumptions),
+        diagnostics=list(out.diagnostics),
         inputs=dict(out.inputs),
     )
 
@@ -123,3 +132,35 @@ def require(model: ProjectModel, node_id: int, field_id: str) -> float | Diagnos
         field=field_id,
         missing=missing,
     )
+
+
+def unresolved_inputs(model: ProjectModel) -> list[Diagnostic]:
+    """MISSING_INPUT pour chaque champ calculé, en mode calculé, resté sans valeur."""
+    out: list[Diagnostic] = []
+    for node_id, fields in sorted(model.resolved.items(), key=lambda kv: int(kv[0])):
+        for field_id, rv in sorted(fields.items()):
+            if rv.origin == "computed" and rv.value is None:
+                d = require(model, int(node_id), field_id)
+                assert isinstance(d, Diagnostic)
+                out.append(d)
+    return out
+
+
+def resolved_notes(model: ProjectModel) -> tuple[list[Diagnostic], list[Diagnostic]]:
+    """(diagnostics, hypothèses) issus des champs calculés résolus.
+
+    Les hypothèses de même code sont regroupées en un seul diagnostic `info`
+    qui cite tous les champs concernés. Les diagnostics des fonctions
+    reçoivent la référence de leur champ.
+    """
+    diagnostics: list[Diagnostic] = []
+    grouped: dict[str, list[Ref]] = {}
+    for node_id, fields in sorted(model.resolved.items(), key=lambda kv: int(kv[0])):
+        for field_id, rv in sorted(fields.items()):
+            ref = Ref(kind="node", id=int(node_id), field=field_id)
+            for code in rv.assumptions:
+                grouped.setdefault(code, []).append(ref)
+            for d in rv.diagnostics:
+                diagnostics.append(d.model_copy(update={"refs": [*d.refs, ref]}))
+    assumptions = [results.info(code, f"Hypothèse appliquée : {code}.", refs) for code, refs in grouped.items()]
+    return diagnostics, assumptions

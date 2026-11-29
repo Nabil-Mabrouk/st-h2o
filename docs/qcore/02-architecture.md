@@ -49,6 +49,7 @@ app/domain/
     units.py               registre d'unités, conversions
     graph.py               ProjectModel : étude en mémoire pour un solveur
     computed.py            résolution des champs calculés surchargeables
+    execution.py           lancement sans base : champs requis, champs calculés, solveur
     balance.py             brique : bilan conservatif avec flux de fermeture
     transport.py           brique : grandeur portée par les flux
     linalg.py              assemblage, rang, conditionnement, résolution

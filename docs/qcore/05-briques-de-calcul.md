@@ -122,7 +122,8 @@ une fois par grandeur. Les flux de `balance` sont réutilisés.
 ## 5.3 Brique `computed`
 
 C'est la résolution des champs calculés surchargeables (qcore 4.6). Elle est
-exposée par `qcore/computed.py` (`resolve(model, node_id, field_id)`).
+exposée par `qcore/computed.py` : `resolve_field`, `resolve_all`, `require`,
+`unresolved_inputs` et `resolved_notes`.
 
 ## 5.4 Utilitaires `linalg`
 
@@ -141,8 +142,8 @@ Il ne lève jamais d'exception vers le solveur : il renvoie un diagnostic.
 
 | Code | Gravité | Statut | Émis par |
 |---|---|---|---|
-| `MISSING_REQUIRED_FIELD` | error | incomplete | Service, au lancement du run (qcore 4.4) |
-| `MISSING_INPUT` | error | incomplete | Champ calculé en mode calculé avec un `depends_on` absent, quand le solveur l'utilise |
+| `MISSING_REQUIRED_FIELD` | error | incomplete | `execution.check_required`, au lancement du run (qcore 4.4, 6.4) |
+| `MISSING_INPUT` | error | incomplete | Champ calculé en mode calculé resté sans valeur : `depends_on` absent ou `missing` renvoyé par la fonction. Signalé au lancement (qcore 6.4) |
 | `MISSING_BOUNDARY_VALUE` | error | incomplete | `transport` |
 | `CLOSURE_MISSING`, `CLOSURE_DUPLICATE` | error | inconsistent | `balance` |
 | `NEGATIVE_CLOSURE` | error | inconsistent | `balance` |

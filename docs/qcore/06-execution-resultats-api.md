@@ -66,7 +66,18 @@ dégrade pas le statut.
 `POST /api/qcore/projects/{id}/runs` :
 
 1. `service.load_model()` construit le `ProjectModel`.
-2. Le service vérifie les champs `required` (`MISSING_REQUIRED_FIELD`).
+2. `execution.execute(defn, model)` :
+   - résout les champs calculés (`resolve_all`) ;
+   - vérifie les champs `required` (`check_required`, `MISSING_REQUIRED_FIELD`).
+     Une collection requise doit contenir au moins un élément ;
+   - signale les champs calculés incalculables (`unresolved_inputs`,
+     `MISSING_INPUT`) ;
+   - si l'une de ces lacunes existe, renvoie `incomplete` avec **toutes** les
+     lacunes, sans appeler le solveur ; sinon appelle le solveur et ajoute
+     `engine_version` à `meta`.
+
+   Cette fonction ne touche pas la base : les tests d'un domaine passent par
+   elle, et le service l'appellera tel quel.
 3. `input_hash` = SHA-256 du JSON canonique du `ProjectModel` (clés triées,
    flottants en `repr`) concaténé à `engine_version`.
 4. Le solveur s'exécute de façon **synchrone** dans le backend, avec une

@@ -30,3 +30,4 @@ Statuts :
 | 2026-11-29 | Décisions D-01 à D-09 (provisoires). |
 | 2026-11-29 | D-03 remplacée par D-10 (évaporation calculée), à la demande du responsable du projet. |
 | 2026-11-29 | Documentation réorganisée : qcore au centre, un sous-répertoire par domaine. Hydraulique et matière passent par les briques `balance` et `transport` ; l'évaporation devient un champ calculé de qcore. Les valeurs de T1 à T13 sont inchangées. |
+| 2026-11-29 | Phase 2 : moteur réalisé. `dump` retiré du lexique (mot courant du code : `json.dump`, `model_dump`) ; « vidange » y reste. T10 précisé : l'évaporation incalculable donne `MISSING_INPUT`, signalé avec les champs requis manquants. Valeurs de T1 à T13 inchangées. |

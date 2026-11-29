@@ -11,6 +11,8 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from .results import Diagnostic
+
 Origin = Literal["computed", "entered", "ignored"]
 
 
@@ -89,6 +91,7 @@ class ResolvedValue(_Frozen):
     origin: Origin
     missing: list[str] = Field(default_factory=list)
     assumptions: list[str] = Field(default_factory=list)
+    diagnostics: list[Diagnostic] = Field(default_factory=list)
     inputs: dict[str, Any] = Field(default_factory=dict)
 
 

@@ -31,12 +31,16 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 
 ## Phase 2 — Moteur TS sur les briques
 
-- [ ] `surface_treatment/lexicon.py` et `manifest.py` (chapitre 8).
-- [ ] `chemistry.py` (§9.1) et `evaporation.py` (§9.8).
-- [ ] `compile.py` (§9.2), `hydraulics.py` (§9.3), `mass_balance.py` (§9.4).
-- [ ] `solver.py` (§9.0, §9.5 à §9.11).
-- [ ] Tests : `tests/domain/surface_treatment/` hors bout en bout. Cas T1 à
-      T13, propriétés.
+- [x] `surface_treatment/lexicon.py` et `manifest.py` (chapitre 8).
+- [x] `chemistry.py` (§9.1) et `evaporation.py` (§9.8).
+- [x] `compile.py` (§9.2), `hydraulics.py` (§9.3), `mass_balance.py` (§9.4).
+- [x] `solver.py` (§9.0, §9.5 à §9.11).
+- [x] qcore : `execution.py` (`execute`, `check_required`), exigences
+      conditionnelles et diagnostics des champs calculés (`missing`,
+      `diagnostics`, `unresolved_inputs`, `resolved_notes`, qcore 4.6).
+- [x] Tests : `tests/domain/surface_treatment/` hors bout en bout. Cas T1 à
+      T13, propriétés ; `tests/domain/qcore/test_execution.py` (359 tests au
+      total).
 
 **Sortie** : T1 à T13 passent. `test_vocabulary.py` passe avec le lexique TS.
 
@@ -47,7 +51,8 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
       initiales"`, relue, testée en montée et en descente sur SQLite et
       PostgreSQL.
 - [ ] `qcore/validation.py`, `schemas.py`, `service.py` (CRUD, révision,
-      `PATCH` groupé, `load_model`, `input_hash`, runs), `api.py`.
+      `PATCH` groupé, `load_model`, `input_hash`, runs par `execution.execute`),
+      `api.py`.
 - [ ] `app/domain/routers.py` : enregistrement de TS et export de
       `qcore_router`.
 - [ ] `surface_treatment/data/chemical_library.json`, corrigé selon le §8.7,

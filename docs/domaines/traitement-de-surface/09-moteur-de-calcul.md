@@ -1,7 +1,10 @@
 # Chapitre 9 — Moteur de calcul
 
-Le solveur `surface_treatment.solver.solve(model) -> RunResult` traduit
-l'étude vers les briques de qcore ([qcore 5](../../qcore/05-briques-de-calcul.md)),
+Le solveur `surface_treatment.solver.solve(model) -> RunResult` reçoit un
+`ProjectModel` dont les champs calculés sont résolus ; il est lancé par
+`qcore.execution.execute` ([qcore 6.4](../../qcore/06-execution-resultats-api.md)),
+qui a déjà signalé ensemble les champs requis manquants et les évaporations
+incalculables. Il traduit l'étude vers les briques de qcore ([qcore 5](../../qcore/05-briques-de-calcul.md)),
 puis interprète leurs résultats. Ce chapitre précise les chapitres 4 et 5 et
 donne une réponse provisoire au chapitre 7.4.
 
@@ -11,8 +14,8 @@ donne une réponse provisoire au chapitre 7.4.
 |---|---|---|---|
 | 1. Exigences du domaine (§9.10) | `solver.py` | — | `incomplete` ou `inconsistent` ; toutes les erreurs de l'étape sont collectées |
 | 2. Chimie des bains (§9.1) | `chemistry.py` | — | données de conversion manquantes |
-| 3. Évaporation (§9.8) | `evaporation.py` | `computed` (valeurs déjà résolues dans le `ProjectModel`) | `MISSING_INPUT` |
-| 4. Flux (§9.2) | `compile.py` | — | — |
+| 3. Évaporation (§9.8) | `evaporation.py` | `computed` (valeurs déjà résolues dans le `ProjectModel` ; avertissements et hypothèses par `resolved_notes`) | `MISSING_INPUT`, signalé au lancement |
+| 4. Flux (§9.2) | `compile.py` | — | `LEVEL_CONTROL_MISMATCH` |
 | 5. Bilan hydraulique (§9.3) | `hydraulics.py` | `balance` | fermeture absente, débit négatif, système singulier |
 | 6. Bilan matière par espèce (§9.4) | `mass_balance.py` | `transport` | accumulation, mauvais conditionnement |
 | 7. Interprétation (§9.5 à §9.7, §9.9) | `solver.py` | — | — |
@@ -90,6 +93,8 @@ Diagnostics de la brique, avec leurs messages dans le vocabulaire du domaine :
 | `NEGATIVE_CLOSURE`, `deficit` | « Le bac *X* perd *Y* L/h de plus qu'il ne reçoit : augmentez l'appoint ou passez-le en appoint régulé. » |
 | `NEGATIVE_CLOSURE`, `excess` | « Le bac *X* reçoit *Y* L/h de plus qu'il ne perd : il déborderait. » |
 | `SINGULAR_BALANCE` | « Les bacs *X, Y* forment une boucle de surverses sans sortie. » |
+| `CLOSURE_MISSING` | « Le bac *X* est régulé par surverse mais n'a aucune surverse. » ou « Le bac *X* est en appoint régulé mais aucune arrivée AUTO ne l'alimente. » |
+| `CLOSURE_DUPLICATE` | « Le bac *X* a plusieurs arrivées régulées (AUTO) ; une seule est permise. » |
 
 Tolérance : `rel_tol = 1e-9` **[D-08]**.
 
@@ -109,6 +114,10 @@ Pour chaque espèce suivie `s` :
 |---|---|
 | `ACCUMULATION` | « L'espèce *s* s'accumule dans *X* : aucune sortie liquide ne l'évacue (rejet zéro sans purge). » |
 | `ILL_CONDITIONED` | « Le calcul de *s* est numériquement instable. » |
+| `UNDETERMINED_VALUE` | « La concentration en *s* de *X* est indéterminée : le bac n'échange aucun liquide porteur. » |
+
+Le code et `data` de la brique sont conservés ; `data.species` est ajouté.
+Les contrôles de chaque espèce sont préfixés par sa clé (`Cl-:transport:global`).
 
 Exemple contrôlé (T2, §11.2) :
 
@@ -126,9 +135,10 @@ Pour un bain de Dirichlet en `s`, la demande chimique est
   récupération le réduit.
 - `W_bs < 0` : avertissement `BATH_ENRICHMENT`. Le bain se concentrerait
   au-delà de la consigne sans purge ni traitement.
-- Si une seule ligne de composition fournit `s` à partir d'un produit, on
-  calcule aussi la consommation de produit commercial :
-  `W_bs × M_p / (ν_s × M_s) / purity` (g/h).
+- Si une seule ligne de composition fournit `s` à partir d'un produit (et
+  aucune ligne en g/L d'espèce), on calcule aussi la consommation de produit
+  commercial : `W_bs × M_p / (ν_s × M_s) / purity` (g/h).
+- `|W_bs| ≤ 1e-9 × max(1, Σ |flux de s|)` est ramené à 0.
 
 ## 9.6 Vidanges périodiques [D-04]
 
@@ -231,32 +241,57 @@ En plus des codes de qcore ([qcore 5.5](../../qcore/05-briques-de-calcul.md)) :
 | `NO_SEQUENCE` | error | incomplete | Aucune gamme avec au moins une étape |
 | `NO_TRACKED_SPECIES` | error | incomplete | Aucune espèce conservative à calculer |
 | `INVALID_COMPONENT` | error | incomplete | Ligne de composition incohérente avec sa base |
-| `MISSING_REQUIRED_FIELD` (code qcore) | error | incomplete | Exigence conditionnelle : volume si vidange, densité si base mL/L, `air_velocity` si `CUSTOM`, `operating_hours_per_year` si vidange |
+| `MISSING_REQUIRED_FIELD` (code qcore) | error | incomplete | Exigence conditionnelle : volume si vidange, densité si base mL/L, `operating_hours_per_year` si vidange, débit d'une liaison `FIXED` |
+| `MISSING_INPUT` (code qcore) | error | incomplete | Évaporation incalculable : dimension, température ou ambiance absente ; `air_velocity` absente en `CUSTOM` (renvoyée par la fonction dans `missing`) |
 | `LEVEL_CONTROL_MISMATCH` | error | inconsistent | §9.3 |
 | `BATH_ENRICHMENT` | warning | warning | §9.5 |
 | `NON_CONSERVATIVE_SPECIES_SKIPPED` | warning | warning | §8.7 |
 | `EVAPORATION_OUT_OF_RANGE` | warning | warning | §9.8 |
-| `ASSUMED_DRY_PARTS_IN`, `ASSUMED_CLEAN_WATER`, `PRODUCT_MOLAR_MASS_FROM_IONS`, `DUMP_AT_STEADY_STATE`, `DEFAULT_TRACKED_SPECIES`, `ASSUMED_AMBIENT_TEMPERATURE`, `ASSUMED_WATER_ACTIVITY`, `ASSUMED_DEFAULT_VENTILATION`, `EVAPORATION_UNCALIBRATED` | info | hypothèses | Hypothèse appliquée |
+| `FIELD_IGNORED` (code qcore) | warning | warning | Évaporation d'un **bain** ignorée ; pour un rinçage, hypothèse seulement |
+| `ASSUMED_DRY_PARTS_IN`, `ASSUMED_CLEAN_WATER`, `PRODUCT_MOLAR_MASS_FROM_IONS`, `DUMP_AT_STEADY_STATE`, `DEFAULT_TRACKED_SPECIES`, `ASSUMED_AMBIENT_TEMPERATURE`, `ASSUMED_WATER_ACTIVITY`, `ASSUMED_DEFAULT_VENTILATION`, `EVAPORATION_UNCALIBRATED` | info | hypothèses | Hypothèse appliquée. Une hypothèse de même code et même message n'apparaît qu'une fois, avec tous les objets concernés dans `refs` |
 | `CONDENSATION_IGNORED`, `CONSECUTIVE_SAME_TANK`, `TANK_NOT_IN_ANY_SEQUENCE`, `UNUSED_NODE` | info | — | Signalement |
 
 ## 9.11 Forme de `results`
 
+Exemple abrégé, sur T2 (les identifiants sont ceux de l'étude). `source` et
+`target` désignent un nœud (`{"kind": "node", "id": …}`) ou une frontière
+(`{"kind": "boundary", "id": "PIECES_OUT" | "ATMOSPHERE"}`). Identifiants de
+flux : `e<liaison>`, `d<gamme>.<étape>` (entraînement), `v<bac>` (évaporation).
+
 ```json
 {
-  "units": {"flow": "L/h", "concentration": "g/L", "mass_flux": "g/h", "annual_volume": "L/an", "annual_mass": "g/an"},
+  "units": {"flow": "L/h", "concentration": "g/L", "mass_flux": "g/h", "annual_volume": "L/an",
+            "annual_mass": "g/an", "equivalents": "eq/h"},
   "species": [{"id": 12, "key": "Cl-", "charge": -1, "molar_mass": 35.45}],
-  "tanks": [{"node_id": 3, "inflows": [], "outflows": [], "evaporation": {"value": 10.0, "origin": "entered"},
+  "tanks": [{"node_id": 3, "name": "P", "type": "PROCESS_BATH",
+             "inflows": [{"id": "e7", "kind": "MAKEUP", "source": {"kind": "node", "id": 1}, "flow": 15.0}],
+             "outflows": [{"id": "d11.0", "kind": "DRAG_OUT", "target": {"kind": "node", "id": 4}, "flow": 15.0}],
+             "evaporation": {"value": 10.0, "origin": "entered"},
              "concentrations": {"Cl-": {"value": 40.0, "origin": "fixed"}}}],
-  "flows": [{"kind": "DRAG_OUT", "source": {"kind": "node", "id": 3}, "target": {"kind": "node", "id": 4},
-             "flow": 15.0, "mass_flux": {"Cl-": 600.0}, "origin": {"sequence_id": 1, "step_index": 0}}],
-  "baths": [{"node_id": 3, "chemical_demand": {"Cl-": 570.16}, "product_demand": {}}],
-  "networks": [{"node_id": 9, "category": "PHYSICO_CHEMICAL", "flow": 190.0, "mass_flux": {"Cl-": 567.03},
-                "mean_concentration": {"Cl-": 2.9844}, "equivalents": {"cations": 0.0, "anions": 16.0}}],
-  "pieces_out": {"flow": 15.0, "mass_flux": {"Cl-": 3.12}},
-  "dumps": [],
-  "totals": {"makeup": 200.0, "evaporation": 10.0, "to_networks": 190.0, "pieces_out": 15.0}
+  "flows": [{"id": "d11.0", "kind": "DRAG_OUT", "source": {"kind": "node", "id": 3},
+             "target": {"kind": "node", "id": 4}, "flow": 15.0, "mass_flux": {"Cl-": 600.0},
+             "origin": {"sequence_id": 11, "step_index": 0}}],
+  "baths": [{"node_id": 3, "name": "P", "chemical_demand": {"Cl-": 570.156}, "product_demand": {}}],
+  "networks": [{"node_id": 2, "name": "Réseau", "category": "PHYSICO_CHEMICAL", "flow": 190.0,
+                "mass_flux": {"Cl-": 567.033}, "mean_concentration": {"Cl-": 2.984384},
+                "equivalents": {"cations": 0.0, "anions": 15.995}}],
+  "pieces_out": {"flow": 15.0, "mass_flux": {"Cl-": 3.12319}},
+  "dumps": [{"edge_id": 20, "source": 4, "network": 2, "annual_volume": 26000.0, "mean_flow": 6.5,
+             "annual_mass": {"Cl-": 77594.0}}],
+  "totals": {"makeup": 215.0, "evaporation": 10.0, "to_networks": 190.0, "pieces_out": 15.0,
+             "annual": {"makeup": 860000.0, "evaporation": 40000.0, "to_networks": 786000.0,
+                        "pieces_out": 60000.0}}
 }
 ```
+
+- `concentrations[s].origin` : `fixed` (consigne ou eau), `computed`, ou
+  `undetermined` (valeur `null`, avec `UNDETERMINED_VALUE`).
+- `mass_flux` n'est donné que pour les flux qui portent les espèces :
+  l'évaporation n'en a pas.
+- `product_demand[s]` = `{"product_id", "product_key", "value"}` (g/h), quand
+  la règle du §9.5 s'applique.
+- `totals.annual` n'existe que si `operating_hours_per_year` est renseigné
+  (§9.7). `totals.annual.to_networks` inclut le volume des vidanges.
 
 Ce schéma est versionné par `engine_version`. Toute modification incrémente
 cette version et doit s'accompagner de la mise à jour de `ResultsReport`

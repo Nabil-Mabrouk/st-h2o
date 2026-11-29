@@ -9,16 +9,16 @@ comme livré sans son cas de référence.
 
 ```
 tests/domain/surface_treatment/
-  conftest.py               fabriques de ProjectModel du domaine
-  test_manifest.py          le manifeste est accepté par registry.register()
-  test_lexicon.py           le lexique n'est pas vide et ne contient aucun mot courant (qcore 8.3)
-  test_chemistry.py         §9.1
-  test_evaporation.py       §9.8
-  test_compile.py           §9.2 (flux d'entraînement, liaisons, frontières)
-  test_translation.py       traduction vers balance et transport (§9.3, §9.4)
-  test_reference_cases.py   T1 à T13 (§11.2)
-  test_properties.py        propriétés sur des lignes générées (§11.3)
-  test_api_end_to_end.py    §11.4
+  conftest.py                    Study : construit un ProjectModel pas à pas ; run() passe par qcore.execution.execute
+  cases.py                       études de T1, T2/T3 et des cascades à contre-courant (T4)
+  test_manifest_lexicon.py       manifeste accepté par le registre ; lexique non vide, sans mot courant,
+                                 identique au tableau du README (qcore 8.3)
+  test_chemistry_evaporation.py  §9.1 (bases, ν, masse molaire calculée, lignes invalides) ; §9.8
+  test_compile_translation.py    §9.2 (entraînement, liaisons, frontières) ; §9.3, §9.4 (régulations,
+                                 excès, déficit, qualité de l'eau, enrichissement d'un bain)
+  test_reference_cases.py        T1 à T13 (§11.2)
+  test_properties.py             propriétés sur des lignes générées (§11.3)
+  test_api_end_to_end.py         §11.4                                          (phase 3)
 ```
 
 Lancement : `pytest tests/domain -q`.
@@ -124,10 +124,11 @@ cas, T13.
 
 **T10 — Entrées incomplètes**
 
-- Étude sans évaporation sur un bain et sans cadence de gamme : statut
-  `incomplete`.
-- Les deux `MISSING_REQUIRED_FIELD` sont signalés dans le même run, avec
-  `refs` vers le champ concerné.
+- Étude dont un bain a une évaporation en mode calculé sans longueur, et
+  dont la gamme n'a pas de cadence : statut `incomplete`.
+- Les deux lacunes sont signalées dans le même run : `MISSING_INPUT` sur le
+  champ `evaporation` du bain (`data.missing = ["length"]`) et
+  `MISSING_REQUIRED_FIELD` sur le champ `production_rate` de la gamme.
 - `results` vaut `None`.
 - Le test vérifie aussi qu'aucun `NaN` ni infini n'apparaît dans un résultat
   `ok`.
@@ -135,8 +136,10 @@ cas, T13.
 **T11 — Boucles sans sortie**
 
 - (a) Surverses A → B → A sans autre sortie : `SINGULAR_BALANCE`.
-- (b) Rinçage sans surverse ni sortie liquide (tout part en évaporation),
-  qui reçoit une espèce : `ACCUMULATION`, avec le rinçage cité.
+- (b) Rinçage en appoint régulé, hors de toute gamme, qui reçoit 5 L/h
+  pompés depuis un bain et perd 10 L/h par évaporation, sans autre sortie :
+  `ACCUMULATION`, avec le rinçage cité et `data.species`, et l'information
+  `TANK_NOT_IN_ANY_SEQUENCE`.
 
 **T12 — Vidange périodique**
 
@@ -157,8 +160,9 @@ cas, T13.
   - p_sat(60) = 19,8701 kPa ; p_sat(20) = 2,32957 kPa ;
   - Δp = 18,7053 kPa ;
   - E = **7,31234 L/h**.
-- Rinçage de 1 000 × 800 mm, température absente (on prend 20 °C), en
-  `NONE` : Δp = 1,16478 kPa et E = **0,132363 L/h**.
+- Rinçage de 1 000 × 800 mm, température absente (on prend 20 °C, hypothèse
+  `ASSUMED_AMBIENT_TEMPERATURE`), en `NONE` : Δp = 1,16478 kPa et
+  E = **0,132363 L/h** (comparé à ±5·10⁻⁷, la précision affichée).
 - Même bain, avec en plus agitation `AIR` et couvercle :
   E = 7,31234 × 1,5 × 0,1 = **1,09685 L/h**.
 - Bain à 15 °C dans un atelier à 20 °C et φ = 0,9 : Δp < 0, donc E = 0 et
@@ -169,9 +173,14 @@ cas, T13.
 - `{"mode": "entered", "value": 5}` : E = 5 L/h, quelles que soient les
   dimensions.
 - `{"mode": "ignored"}` sur un bain : E = 0, avec l'hypothèse
-  `FIELD_IGNORED` en avertissement.
-- Cohérence : la valeur `computed` renvoyée par `GET /projects/{pid}` est
-  égale au débit d'évaporation utilisé par le run.
+  `FIELD_IGNORED` et l'avertissement `FIELD_IGNORED` (statut `warning`).
+- Ventilation `CUSTOM` sans `air_velocity` : `MISSING_INPUT` avec
+  `data.missing = ["air_velocity"]`.
+- Cohérence : la valeur résolue est égale au débit du flux `v<bac>` utilisé
+  par le bilan. Par l'API (phase 3) : la valeur `computed` renvoyée par
+  `GET /projects/{pid}` est égale à ce même débit.
+- `EVAPORATION_UNCALIBRATED` n'apparaît qu'une fois, en citant le bain et le
+  rinçage.
 
 ## 11.3 Propriétés vérifiées sur des lignes générées
 
@@ -180,6 +189,13 @@ aléatoires. Les propriétés de conservation, le principe du maximum et
 l'invariance par permutation de qcore ([qcore 8.2](../../qcore/08-tests-du-noyau.md))
 sont vérifiés **sur les résultats du domaine** : une erreur de traduction se
 verrait ici, même si les briques sont justes.
+
+- Eau : appoints = évaporation + réseaux + sortie des pièces.
+- Chaque espèce : Σ demandes chimiques des bains = Σ flux vers les réseaux +
+  flux emporté par les pièces (eau d'appoint propre).
+- Sans évaporation, chaque concentration est comprise entre 0 et la plus
+  forte consigne de l'espèce.
+- L'ordre des nœuds et des liaisons ne change aucune concentration.
 
 ## 11.4 Test de bout en bout par l'API
 

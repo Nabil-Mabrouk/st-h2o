@@ -16,7 +16,7 @@ l'application de ce dépôt (st-h2o).
 | Partie | Statut |
 |---|---|
 | Spécification (chapitres 1 à 7) | Base à valider par un spécialiste procédé |
-| Réalisation (chapitres 8 à 11) | Plan arrêté ; décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
+| Réalisation (chapitres 8 à 11) | Moteur réalisé (phase 2) : T1 à T13 passent. Décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
 
 Les mots **doit**, **devrait** et **à confirmer** désignent une exigence, une
 recommandation, et un point que les sources ne permettent pas de trancher.
@@ -58,7 +58,7 @@ identique à ce fichier.
 
 | Français | Code et anglais |
 |---|---|
-| bac, cuve, bain, rinçage, gamme, entraînement, surverse, évaporation, vidange, effluent, réactif, ion, dissociation, stœchiométrie, traitement de surface | `tank`, `bath`, `rinse`, `drag`, `drag_out`, `overflow`, `evaporation`, `dump`, `effluent`, `reagent`, `ion`, `surface_treatment`, `PROCESS_BATH`, `RINSE`, `WATER_SOURCE`, `PIECES_OUT` |
+| bac, cuve, bain, rinçage, gamme, entraînement, surverse, évaporation, vidange, effluent, réactif, ion, dissociation, stœchiométrie, traitement de surface | `tank`, `bath`, `rinse`, `drag`, `drag_out`, `overflow`, `evaporation`, `effluent`, `reagent`, `ion`, `surface_treatment`, `PROCESS_BATH`, `RINSE`, `WATER_SOURCE`, `PIECES_OUT` |
 
 ## Origine et archives
 

@@ -199,10 +199,17 @@ class ComputedContext:      # lecture seule
 
 class ComputedResult(BaseModel):
     value: float | None
+    missing: list[str] = []          # données manquantes constatées par la fonction elle-même
     assumptions: list[str] = []      # codes d'hypothèse appliqués
-    warnings: list[Diagnostic] = []
+    diagnostics: list[Diagnostic] = []   # avertissements et informations, jamais d'erreur
     inputs: dict = {}                # paramètres effectivement utilisés, constantes comprises
 ```
+
+`missing` sert aux exigences **conditionnelles** que `depends_on` ne peut pas
+exprimer (par exemple : tel champ n'est requis que pour telle option). La
+valeur résolue est alors `None`. Les `diagnostics` sont émis sans `refs` :
+qcore y ajoute la référence du champ. Une fonction qui renvoie une erreur
+lève `ComputedFieldError`, car une donnée manquante passe par `missing`.
 
 **Résolution** par `qcore/computed.py` :
 
@@ -212,15 +219,22 @@ class ComputedResult(BaseModel):
    la fonction.
 3. Sinon, on appelle la fonction.
 4. Le résultat est un `ResolvedValue(value, unit, origin, missing,
-   assumptions, inputs)`.
+   assumptions, diagnostics, inputs)`.
 
 Un stockage incompatible avec la déclaration (mode inconnu, valeur saisie
 absente ou non numérique, saisie ou ignorance non permise) lève
 `ComputedFieldError`. La validation des écritures (§4.4) l'empêche en amont,
 avec une erreur 422.
 
-Pour un solveur, `computed.require(model, node_id, field_id)` renvoie la
-valeur utilisable ou le diagnostic `MISSING_INPUT`.
+Pour un solveur :
+
+- `computed.require(model, node_id, field_id)` renvoie la valeur utilisable
+  ou le diagnostic `MISSING_INPUT` ;
+- `computed.unresolved_inputs(model)` renvoie un `MISSING_INPUT` pour chaque
+  champ en mode calculé resté sans valeur ;
+- `computed.resolved_notes(model)` renvoie les diagnostics des fonctions
+  (avec la référence du champ) et les hypothèses, regroupées par code en un
+  seul diagnostic `info` qui cite tous les champs concernés.
 
 Cette résolution sert à deux endroits, avec **la même fonction** :
 
