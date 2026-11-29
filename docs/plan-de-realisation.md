@@ -59,8 +59,9 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
       `qcore/seed.py` et `scripts/seed_qcore_library.py`.
 - [x] Tests : API de qcore avec le domaine `demo` ; bout en bout TS (§11.4).
       404 tests, sur SQLite et sur PostgreSQL (`TEST_DATABASE_URL`).
-- [ ] Sur le serveur, après le déploiement : charger la bibliothèque initiale
-      (commande au §8.7 du domaine).
+- [x] Sur le serveur, après le déploiement : charger la bibliothèque initiale
+      (commande au §8.7 du domaine). Fait le 2026-11-29 : 18 éléments créés
+      (13 espèces, 5 produits).
 
 **Sortie** : T2 passe par l'API. `migrate` crée les tables `qc_*`.
 `GET /health` est inchangé.
