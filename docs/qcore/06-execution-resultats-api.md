@@ -33,6 +33,7 @@ de l'étude :
 ```python
 class Ref(BaseModel):        kind: Literal["project","system","node","edge","sequence","step","library_item"]; id: int; field: str | None = None
 class Diagnostic(BaseModel): code: str; severity: Literal["info","warning","error"]; message: str; refs: list[Ref] = []; data: dict = {}
+                             blocks: Literal["incomplete","inconsistent","no_solution","error"] | None = None  # statut imposé par une erreur
 class Check(BaseModel):      name: str; value: float; tolerance: float; passed: bool; refs: list[Ref] = []
 
 class RunResult(BaseModel):
@@ -54,8 +55,9 @@ class RunResult(BaseModel):
 | Exception non prévue | `error` : message générique, trace dans les logs | `None` |
 | Résultat périmé | `is_current = false`, calculé à la lecture | inchangé |
 
+Le statut se déduit du champ `blocks` des erreurs (`results.aggregate_status`).
 L'ordre de priorité est `incomplete` > `inconsistent` > `no_solution` >
-`warning` > `ok`. Un statut sans résultat n'expose **aucune** valeur
+`error` > `warning` > `ok`. Une erreur sans `blocks` compte comme `error`. Un statut sans résultat n'expose **aucune** valeur
 numérique, et un échec n'est jamais converti en zéro. Une hypothèse seule ne
 dégrade pas le statut.
 

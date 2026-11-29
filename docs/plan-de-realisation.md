@@ -16,16 +16,16 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 
 ## Phase 1 — Briques de qcore (aucune base, aucune interface)
 
-- [ ] Ajouter `numpy` épinglé à `requirements.txt`, puis `docker compose
+- [x] Ajouter `numpy` épinglé à `requirements.txt`, puis `docker compose
       build`.
-- [ ] `qcore/results.py`, `units.py`, `linalg.py`.
-- [ ] `qcore/manifest.py` (champs calculés et vues tableau compris),
+- [x] `qcore/results.py`, `units.py`, `linalg.py`.
+- [x] `qcore/manifest.py` (champs calculés et vues tableau compris),
       `graph.py`, `registry.py`.
-- [ ] `qcore/computed.py` (qcore 4.6).
-- [ ] `qcore/balance.py`, `qcore/transport.py` (qcore 5).
-- [ ] Tests : `tests/domain/qcore/` hors API. Cas B1 à B10 et C1 à C4,
+- [x] `qcore/computed.py` (qcore 4.6).
+- [x] `qcore/balance.py`, `qcore/transport.py` (qcore 5).
+- [x] Tests : `tests/domain/qcore/` hors API. Cas B1 à B10 et C1 à C4,
       propriétés, `demo_domain.py`, `test_architecture.py`,
-      `test_vocabulary.py`.
+      `test_vocabulary.py` (184 tests).
 
 **Sortie** : tous les tests de qcore passent, sans aucun domaine réel.
 

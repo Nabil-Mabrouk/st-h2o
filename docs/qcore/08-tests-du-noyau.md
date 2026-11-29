@@ -10,15 +10,15 @@ tests/domain/qcore/
   conftest.py              client ASGI + SQLite en mémoire, fabriques d'utilisateurs
   demo_domain.py           domaine minimal « demo » (2 types de nœuds, 1 type de liaison,
                            1 champ calculé a×b, solveur = balance + transport)
-  test_manifest.py         cohérence (qcore 4.3) : chaque défaut doit être refusé
-  test_validation.py       règles du qcore 4.4
-  test_units.py            conversions, refus des dimensions incompatibles
-  test_linalg.py           assemblage, rang, conditionnement
+  test_manifest_registry.py  cohérence (qcore 4.3), registre, solveur demo, input_hash, statuts
+  test_units_linalg.py     conversions, refus des dimensions incompatibles ; rang, conditionnement
   test_computed.py         C1 à C4 (§8.2)
   test_balance.py          B1 à B5 (§8.2)
   test_transport.py        B6 à B10 (§8.2)
-  test_api_projects.py     CRUD, isolation, révision, suppressions, PATCH groupé
-  test_api_runs.py         run, input_hash, is_current, péremption via la bibliothèque
+  test_properties.py       propriétés sur des réseaux générés (§8.2)
+  test_validation.py       règles du qcore 4.4                              (phase 3)
+  test_api_projects.py     CRUD, isolation, révision, suppressions, PATCH groupé  (phase 3)
+  test_api_runs.py         run, input_hash, is_current, péremption via la bibliothèque (phase 3)
   test_architecture.py     §8.3
   test_vocabulary.py       §8.3
 ```
@@ -48,8 +48,10 @@ de `nodes` est une frontière.
 Propriétés vérifiées sur des réseaux générés aléatoirement (graine fixe) :
 
 - conservation par nœud et globale (`balance`, `transport`) ;
-- principe du maximum : sans source interne, les valeurs calculées restent
-  entre le minimum et le maximum des valeurs connues ;
+- principe du maximum : les valeurs calculées ne descendent jamais sous le
+  minimum des valeurs connues, et, en l'absence de sortie non porteuse, ne
+  dépassent pas leur maximum. Une sortie qui n'emporte pas la grandeur
+  concentre le nœud : le dépassement est alors physique et attendu ;
 - invariance par permutation de l'ordre des nœuds et des flux ;
 - déterminisme de `input_hash`.
 

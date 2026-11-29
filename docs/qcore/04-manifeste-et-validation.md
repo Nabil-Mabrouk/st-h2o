@@ -92,7 +92,8 @@ moindre défaut :
 - unités connues du registre (§4.5) ;
 - options de `select` non vides ;
 - pour chaque `ComputedField` : la fonction existe dans le domaine, et
-  `depends_on` et `uses` désignent des champs existants (§4.6) ;
+  `depends_on` et `uses` désignent des champs existants (§4.6). Un champ
+  calculé n'est permis que sur un type de nœud, jamais dans une collection ;
 - les colonnes des `TableView` existent pour chacun des `node_types` de la
   vue.
 
@@ -190,10 +191,11 @@ toujours affiché (point à confirmer par un deuxième domaine, qcore 1.7).
 def fn(ctx: ComputedContext) -> ComputedResult: ...
 
 class ComputedContext:      # lecture seule
-    node: NodeView          # propriétés du nœud
-    project: dict           # propriétés de l'étude
-    library: LibraryView    # éléments référencés
-    units: UnitsRegistry
+    node: NodeData          # le nœud et ses propriétés
+    project: Mapping        # propriétés de l'étude
+    model: ProjectModel     # l'étude entière, bibliothèque référencée comprise
+    units: module units     # registre d'unités
+    def get(field_id)       # « champ » (nœud) ou « project.champ » (étude)
 
 class ComputedResult(BaseModel):
     value: float | None
@@ -211,6 +213,14 @@ class ComputedResult(BaseModel):
 3. Sinon, on appelle la fonction.
 4. Le résultat est un `ResolvedValue(value, unit, origin, missing,
    assumptions, inputs)`.
+
+Un stockage incompatible avec la déclaration (mode inconnu, valeur saisie
+absente ou non numérique, saisie ou ignorance non permise) lève
+`ComputedFieldError`. La validation des écritures (§4.4) l'empêche en amont,
+avec une erreur 422.
+
+Pour un solveur, `computed.require(model, node_id, field_id)` renvoie la
+valeur utilisable ou le diagnostic `MISSING_INPUT`.
 
 Cette résolution sert à deux endroits, avec **la même fonction** :
 

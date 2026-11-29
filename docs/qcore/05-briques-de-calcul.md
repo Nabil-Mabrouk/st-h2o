@@ -91,14 +91,20 @@ class TransportSolution(BaseModel):
    L_i · v_i − Σ_{flux porteurs j→i, j inconnu} q · v_j  =  Σ_{flux porteurs k→i, k connu} q · v_k
    L_i = Σ des débits porteurs sortant de i
    ```
-4. Avant la résolution, un parcours de graphe cherche les groupes de nœuds
-   inconnus qui reçoivent la grandeur mais d'où aucun flux porteur ne
-   rejoint une frontière ou un nœud imposé. Ils donnent `ACCUMULATION`, avec
-   les nœuds cités : il n'y a pas d'état stationnaire.
-5. Un nœud inconnu sans aucun flux porteur, ni entrant ni sortant, a une
-   valeur indéterminée : `values[i] = None`, avec l'information
-   `UNDETERMINED_VALUE`.
-6. Si le conditionnement dépasse `max_cond` : `ILL_CONDITIONED`.
+4. Avant la résolution, un parcours de graphe isole les nœuds inconnus d'où
+   aucun flux porteur (de débit non nul) ne rejoint une frontière ou un nœud
+   imposé : ce sont les nœuds **sans issue**. Si l'un d'eux est alimenté
+   depuis l'extérieur de ce groupe, par un nœud inconnu ou par une valeur
+   connue non nulle : `ACCUMULATION`, avec les nœuds cités, et aucune valeur
+   n'est renvoyée. Il n'y a pas d'état stationnaire.
+5. Sinon (aucun flux porteur, ou seulement des apports de valeur nulle), la
+   valeur des nœuds sans issue est indéterminée : `values[i] = None`, avec
+   l'information `UNDETERMINED_VALUE`. Les autres nœuds sont résolus
+   normalement.
+6. Si le conditionnement dépasse `max_cond` : `ILL_CONDITIONED`. Aucun signe
+   n'est imposé aux valeurs : une grandeur transportée peut être négative
+   (une température, par exemple). C'est au domaine de vérifier ses propres
+   bornes physiques.
 7. **Déséquilibre d'un nœud imposé** :
    ```
    imbalance_i = Σ_{sortants porteurs} q · v_i − Σ_{entrants porteurs} q · v_src
