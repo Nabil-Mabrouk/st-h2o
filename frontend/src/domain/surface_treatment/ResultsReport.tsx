@@ -38,6 +38,13 @@ function N({ v, lang }: { v: number | null | undefined; lang: string }) {
   return <span title={v == null ? undefined : String(v)}>{formatNumber(v, lang)}</span>;
 }
 
+const FLOW_KINDS = ["MAKEUP", "DRAG_OUT", "OVERFLOW", "TRANSFER", "EVAPORATION"] as const;
+
+/** Libellé traduit d'un type de flux du moteur (code brut si inconnu). */
+export function flowLabel(lang: string, kind: string): string {
+  return (FLOW_KINDS as readonly string[]).includes(kind) ? text(lang, `flow_${kind}` as TextKey) : kind;
+}
+
 function byKind(flows: Flow[]): [string, number][] {
   const m = new Map<string, number>();
   for (const f of flows) m.set(f.kind, (m.get(f.kind) ?? 0) + f.flow);
@@ -76,8 +83,8 @@ export default function ResultsReport({ result, run }: ResultsProps) {
               {r.tanks.map((t) => (
                 <tr key={t.node_id}>
                   <th scope="row">{t.name}</th>
-                  <td>{byKind(t.inflows).map(([k, v]) => <div key={k}>{k} <N v={v} lang={lang} /></div>)}</td>
-                  <td>{byKind(t.outflows).map(([k, v]) => <div key={k}>{k} <N v={v} lang={lang} /></div>)}</td>
+                  <td>{byKind(t.inflows).map(([k, v]) => <div key={k}>{flowLabel(lang, k)} <N v={v} lang={lang} /></div>)}</td>
+                  <td>{byKind(t.outflows).map(([k, v]) => <div key={k}>{flowLabel(lang, k)} <N v={v} lang={lang} /></div>)}</td>
                   <td><N v={t.evaporation.value} lang={lang} /> <span className="qc-muted qc-small">{origin(t.evaporation.origin)}</span></td>
                   {species.map((s) => {
                     const c = t.concentrations[s];
@@ -197,7 +204,7 @@ export default function ResultsReport({ result, run }: ResultsProps) {
           <tbody>
             {(["makeup", "evaporation", "to_networks", "pieces_out"] as const).map((k) => (
               <tr key={k}>
-                <th scope="row">{T(({ makeup: "makeup", evaporation: "evaporation", to_networks: "toNetworks",
+                <th scope="row">{T(({ makeup: "makeup", evaporation: "evaporationTotal", to_networks: "toNetworks",
                   pieces_out: "piecesOut" } as const)[k])}</th>
                 <td className="qc-num-cell"><N v={r.totals[k]} lang={lang} /></td>
                 {r.totals.annual && <td className="qc-num-cell"><N v={r.totals.annual[k]} lang={lang} /></td>}

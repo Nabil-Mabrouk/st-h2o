@@ -1,6 +1,7 @@
 // Affichage d'un run (qcore 7.4, vue RESULTS et RunPage) : statut,
 // diagnostics, bandeau « périmé », résultats du domaine, hypothèses, contrôles.
 import { useTranslation } from "react-i18next";
+import { diagnosticMessage } from "./diagnostics";
 import { formatNumber } from "./labels";
 import { domainComponent } from "./registry";
 import type { Diagnostic, DomainManifest, ProjectDetail, Ref, Run, RunStatus } from "./types";
@@ -11,21 +12,30 @@ export function isBlocking(status: RunStatus): boolean {
   return BLOCKING.includes(status);
 }
 
-function DiagnosticList({ items, onRef }: { items: Diagnostic[]; onRef?: (ref: Ref) => void }) {
-  const { t } = useTranslation();
+function DiagnosticList({ items, onRef, manifest, inputs }: {
+  items: Diagnostic[]; onRef?: (ref: Ref) => void; manifest: DomainManifest; inputs: unknown;
+}) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n?.language ?? "fr";
   return (
     <ul className="qc-diags">
       {items.map((d, i) => {
         const target = d.refs.find((r) => r.kind !== "project") ?? d.refs[0];
         return (
           <li key={i} className={`qc-diag qc-sev-${d.severity}`}>
-            <span className="qc-sev">{t(`qcore.severity.${d.severity}`)}</span> {d.message}
-            {" "}<code className="qc-small qc-muted">{d.code}</code>
-            {target && onRef && (
-              <button type="button" className="qc-link" onClick={() => onRef(target)}>
-                {t("qcore.results.openRef")}
-              </button>
-            )}
+            <span className="qc-sev">{t(`qcore.severity.${d.severity}`)}</span>{" "}
+            {diagnosticMessage(d, manifest, inputs, (k, v) => String(t(k, v as never)), lang)}
+            <span className="qc-diag-meta">
+              <code className="qc-small qc-muted">{d.code}</code>
+              {target && onRef && (
+                <>
+                  {" · "}
+                  <button type="button" className="qc-link" onClick={() => onRef(target)}>
+                    {t("qcore.results.openRef")}
+                  </button>
+                </>
+              )}
+            </span>
           </li>
         );
       })}
@@ -70,7 +80,7 @@ export default function RunDisplay({ run, manifest, project, onRef }: Props) {
       {r.diagnostics.length > 0 && (
         <section aria-labelledby="qc-diag-title">
           <h3 id="qc-diag-title" className="qc-h3">{t("qcore.results.diagnostics")}</h3>
-          <DiagnosticList items={r.diagnostics} onRef={onRef} />
+          <DiagnosticList items={r.diagnostics} onRef={onRef} manifest={manifest} inputs={run.inputs} />
         </section>
       )}
       {!blocking && r.results && (
@@ -81,7 +91,7 @@ export default function RunDisplay({ run, manifest, project, onRef }: Props) {
       {blocking && <p className="qc-muted">{t("qcore.results.noFigures")}</p>}
       <section aria-labelledby="qc-assump-title">
         <h3 id="qc-assump-title" className="qc-h3">{t("qcore.results.assumptions")}</h3>
-        {r.assumptions.length ? <DiagnosticList items={r.assumptions} onRef={onRef} />
+        {r.assumptions.length ? <DiagnosticList items={r.assumptions} onRef={onRef} manifest={manifest} inputs={run.inputs} />
           : <p className="qc-muted">{t("qcore.results.noAssumptions")}</p>}
       </section>
       {!blocking && r.checks.length > 0 && (

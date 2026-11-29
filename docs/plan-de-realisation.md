@@ -77,8 +77,10 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 - [x] `routes.tsx` (pages chargées à la demande, `registrations.ts`),
       `Navbar.tsx`, clés `qcore.*` dans `common.json` (fr, en).
 - [x] Tests Vitest (qcore 8.4, §10.5), dont `architecture.test.ts`.
-- [ ] Recette dans un navigateur, sur le serveur : saisir T2 dans
+- [x] Recette dans un navigateur, sur le serveur : saisir T2 dans
       l'interface et retrouver les valeurs du §11.2 dans les résultats.
+      Faite le 2026-11-29 (run n° 2 : statut ok, toutes les valeurs de T2,
+      contrôles de bilan satisfaits).
 
 **Sortie** : T2 se saisit et se lit de bout en bout dans l'interface.
 `typecheck`, `test` et `build` passent.

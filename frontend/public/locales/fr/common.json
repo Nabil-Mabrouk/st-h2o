@@ -464,6 +464,11 @@
       "notFound": "Calcul introuvable.",
       "inputs": "Entrées figées",
       "meta": "Métadonnées"
+    },
+    "diag": {
+      "MISSING_REQUIRED_FIELD": "Champ requis non renseigné : {{field}} ({{object}}).",
+      "MISSING_INPUT": "{{field}} ({{object}}) ne peut pas être calculé : à renseigner {{missing}}.",
+      "MISSING_INPUT_NONE": "{{field}} ({{object}}) ne peut pas être calculé."
     }
   }
 }

@@ -28,6 +28,12 @@ def _is_missing(field: Any, value: Any) -> bool:
     return False
 
 
+def _label(field: Any) -> str:
+    """Libellé français du champ (le message du moteur est en français)."""
+    label = field.label
+    return label if isinstance(label, str) else label.get("fr") or label.get("en") or field.id
+
+
 def _missing_in(groups: Iterable[FieldGroup], props: dict[str, Any], kind: RefKind, oid: int,
                 where: str) -> list[Diagnostic]:
     out = []
@@ -37,7 +43,7 @@ def _missing_in(groups: Iterable[FieldGroup], props: dict[str, Any], kind: RefKi
         if _is_missing(f, props.get(f.id)):
             out.append(results.error(
                 "MISSING_REQUIRED_FIELD", "incomplete",
-                f"Champ requis non renseigné : {f.id} ({where}).",
+                f"Champ requis non renseigné : {_label(f)} ({where}).",
                 [Ref(kind=kind, id=oid, field=f.id)], field=f.id,
             ))
     return out

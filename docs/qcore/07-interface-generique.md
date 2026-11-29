@@ -110,6 +110,11 @@ Vue `RESULTS` :
 - Un bandeau de statut, avec le numéro, la date, la révision et la version du
   moteur. Pour `incomplete`, `inconsistent`, `no_solution` et `error`, aucun
   chiffre n'est affiché, seulement les diagnostics.
+- Les diagnostics de qcore `MISSING_REQUIRED_FIELD` et `MISSING_INPUT` sont
+  rédigés par l'interface (`diagnostics.ts`), dans la langue courante, avec
+  les libellés du manifeste et le nom de l'objet lu dans les entrées figées
+  du run ; les autres diagnostics gardent le message du moteur. Le code du
+  diagnostic est affiché sous le message.
 - Chaque diagnostic qui cite un objet a un bouton « Ouvrir » : l'inspecteur
   s'ouvre sur le premier objet cité dans `refs` (autre que l'étude), sur
   l'onglet et le champ désignés, mis en évidence. Un élément de bibliothèque
@@ -170,7 +175,7 @@ frontend/src/domain/
     RequireUser.tsx
     fields/               inputs.tsx, FieldInput, CollectionEditor,
                           ComputedFieldInput, FieldGroupTabs (+ PropertiesForm)
-    Inspectors.tsx  LibraryItemEditor.tsx  RunDisplay.tsx
+    Inspectors.tsx  LibraryItemEditor.tsx  RunDisplay.tsx  diagnostics.ts
     views/                SynopticView, SequencesView, TablesView,
                           LibraryView, ResultsView
     pages/                ProjectListPage, ProjectPage, RunPage, LibraryPage

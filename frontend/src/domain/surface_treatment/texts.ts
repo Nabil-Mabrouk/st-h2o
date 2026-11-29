@@ -45,6 +45,13 @@ export const TEXTS = {
     perHour: "L/h",
     perYear: "L/an",
     dragFlow: "Entraînement : {{flow}} L/h",
+    chooseBasis: "Choisissez d'abord la base",
+    evaporationTotal: "Évaporation",
+    flow_MAKEUP: "Appoint",
+    flow_DRAG_OUT: "Entraînement",
+    flow_OVERFLOW: "Surverse",
+    flow_TRANSFER: "Pompage",
+    flow_EVAPORATION: "Évaporation",
   },
   en: {
     product: "Product",
@@ -91,6 +98,13 @@ export const TEXTS = {
     perHour: "L/h",
     perYear: "L/yr",
     dragFlow: "Drag-out: {{flow}} L/h",
+    chooseBasis: "Choose the basis first",
+    evaporationTotal: "Evaporation",
+    flow_MAKEUP: "Make-up",
+    flow_DRAG_OUT: "Drag-out",
+    flow_OVERFLOW: "Overflow",
+    flow_TRANSFER: "Transfer",
+    flow_EVAPORATION: "Evaporation",
   },
 } as const;
 

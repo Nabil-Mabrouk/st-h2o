@@ -464,6 +464,11 @@
       "notFound": "Run not found.",
       "inputs": "Frozen inputs",
       "meta": "Metadata"
+    },
+    "diag": {
+      "MISSING_REQUIRED_FIELD": "Required field not filled in: {{field}} ({{object}}).",
+      "MISSING_INPUT": "{{field}} ({{object}}) cannot be computed: fill in {{missing}}.",
+      "MISSING_INPUT_NONE": "{{field}} ({{object}}) cannot be computed."
     }
   }
 }

@@ -50,6 +50,7 @@ def test_execute_reports_all_input_gaps_together_without_calling_solver():
     assert sorted(d.code for d in res.diagnostics) == ["MISSING_INPUT", "MISSING_REQUIRED_FIELD"]
     req = next(d for d in res.diagnostics if d.code == "MISSING_REQUIRED_FIELD")
     assert req.refs[0].model_dump() == {"kind": "node", "id": 2, "field": "setpoint"}
+    assert "Champ requis non renseigné : c (" in req.message  # libellé du champ, pas son identifiant
 
 
 def test_required_collection_must_not_be_empty():

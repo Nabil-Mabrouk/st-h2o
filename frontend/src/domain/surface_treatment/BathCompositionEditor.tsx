@@ -70,7 +70,9 @@ export default function BathCompositionEditor({ field, value, onChange, node, er
                 </td>
                 <td>
                   <span className="qc-cell" aria-label={`${product ? text(lang, "product") : text(lang, "species")} ${i + 1}`}>
-                    {product ? (
+                    {r.basis === undefined ? (
+                      <span className="qc-muted qc-small">{text(lang, "chooseBasis")}</span>
+                    ) : product ? (
                       <LibraryPicker field={productField} value={typeof r.product === "number" ? r.product : undefined}
                         onChange={(v) => update(i, { product: v })} invalid={!!err("product")} />
                     ) : (
@@ -97,7 +99,7 @@ export default function BathCompositionEditor({ field, value, onChange, node, er
       </table>
       {rows.length === 0 && <p className="qc-warn">{text(lang, "noComponent")}</p>}
       <button type="button" className="qc-btn qc-btn-light"
-        onClick={() => onChange([...rows.map(cleanRow), { basis: "G_PER_L_PRODUCT" }])}>
+        onClick={() => onChange([...rows.map(cleanRow), {}])}>
         + {text(lang, "addComponent")}
       </button>
       <p className="qc-small qc-muted" aria-live="polite">

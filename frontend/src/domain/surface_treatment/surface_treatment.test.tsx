@@ -45,6 +45,15 @@ describe("ResultsReport (T2 figé)", () => {
     expect(within(baths).getByRole("columnheader", { name: "Demande (g/an)" })).toBeInTheDocument();
     const totals = screen.getByRole("heading", { name: "Totaux d'eau" }).parentElement!;
     expect(within(within(totals).getByRole("row", { name: /Appoints/ })).getByTitle("215")).toBeInTheDocument();
+    expect(within(totals).getByRole("rowheader", { name: "Évaporation" })).toBeInTheDocument();
+  });
+
+  it("les flux des cuves portent des libellés traduits, pas les codes du moteur", () => {
+    render(<ResultsReport result={run.result} manifest={manifest} run={run} />);
+    const tanks = screen.getByRole("heading", { name: "Bilan par cuve" }).parentElement!;
+    const r1 = within(tanks).getByRole("row", { name: /^R1/ });
+    for (const label of ["Entraînement", "Surverse", "Pompage"]) expect(within(r1).getAllByText(label).length).toBeGreaterThan(0);
+    expect(within(tanks).queryByText(/OVERFLOW|DRAG_OUT|MAKEUP|TRANSFER/)).toBeNull();
   });
 
   it("est enregistré comme rendu des résultats du domaine", async () => {
@@ -77,6 +86,18 @@ describe("BathCompositionEditor", () => {
     expect(screen.queryByRole("option", { name: "Cl- — Cl-" })).toBeNull();
     await userEvent.selectOptions(screen.getByLabelText("Base 1"), "G_PER_L_ION");
     expect(onChange).toHaveBeenLastCalledWith([{ basis: "G_PER_L_ION", value: 100 }]);
+  });
+
+  it("une nouvelle ligne n'impose pas de base : il faut la choisir avant le produit ou l'espèce", async () => {
+    const onChange = renderEditor(undefined);
+    await userEvent.click(screen.getByRole("button", { name: /Ajouter un composant/ }));
+    expect(onChange).toHaveBeenLastCalledWith([{}]);
+  });
+
+  it("sans base, aucun sélecteur de produit ni d'espèce", () => {
+    renderEditor([{ value: 40 }]);
+    expect(screen.getByText("Choisissez d'abord la base")).toBeInTheDocument();
+    expect(screen.queryByRole("option", { name: "Cl- — Cl-" })).toBeNull();
   });
 
   it("une base en espèce propose les espèces", () => {

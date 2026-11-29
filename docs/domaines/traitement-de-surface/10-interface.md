@@ -24,6 +24,8 @@ de la landing.
 
 **`BathCompositionEditor`** : tableau des composants d'un bain.
 
+- Une nouvelle ligne n'a pas de base : il faut la choisir avant le produit
+  ou l'espèce, pour ne pas orienter la saisie.
 - La base choisie détermine si l'on choisit un produit ou un ion. Changer de
   base retire la référence devenue sans objet (le produit pour une base en
   espèce, l'espèce pour une base en produit).
@@ -36,7 +38,8 @@ de la landing.
 
 **`ResultsReport`** :
 
-1. Tableau par bac : entrées et sorties sommées par type, évaporation avec
+1. Tableau par bac : entrées et sorties sommées par type, avec des libellés
+   traduits (appoint, entraînement, surverse, pompage, évaporation) ; évaporation avec
    son origine (calculée, saisie, ignorée), concentrations marquées
    « consigne », « calculée » ou « indéterminée ».
 2. Tableau des bains : demande chimique par espèce (g/h, et g/an si
@@ -99,8 +102,11 @@ et `manifest.json`, export du manifeste) :
 - `ResultsReport` : rendu à partir du run figé de T2 (2,984 g/L dans R1,
   567 g/h et 190 L/h au réseau, 570,2 g/h de demande, g/an affichés,
   215 L/h d'appoints) ; enregistrements du domaine présents.
-- `BathCompositionEditor` : changer la base change le sélecteur et retire la
-  référence sans objet ; la conversion vient du dernier run.
+- `ResultsReport` : les flux portent des libellés traduits, jamais les codes
+  du moteur.
+- `BathCompositionEditor` : une nouvelle ligne n'a pas de base et ne propose
+  aucun sélecteur avant ce choix ; changer la base change le sélecteur et
+  retire la référence sans objet ; la conversion vient du dernier run.
 - Tableau d'évaporation : les colonnes déclarées sont présentes, une ligne
   par cuve.
 
