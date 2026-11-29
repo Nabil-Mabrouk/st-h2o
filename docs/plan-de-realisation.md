@@ -66,7 +66,7 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 - [ ] Vues : `SYNOPTIC`, `SEQUENCES`, `TABLES`, `LIBRARY`, `RESULTS`.
 - [ ] TS : `index.ts`, `BathCompositionEditor`, `ResultsReport`.
 - [ ] `routes.tsx`, `Navbar.tsx`, clés `qcore.*` dans `common.json` (fr, en).
-- [ ] Tests Vitest (qcore 8.4, §10.4), dont `architecture.test.ts`.
+- [ ] Tests Vitest (qcore 8.4, §10.5), dont `architecture.test.ts`.
 
 **Sortie** : T2 se saisit et se lit de bout en bout dans l'interface.
 `typecheck`, `test` et `build` passent.

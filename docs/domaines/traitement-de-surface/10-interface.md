@@ -54,9 +54,35 @@ exemple « 7,31 L/h — calculée ». Le détail montre la surface, Δp, la
 vitesse d'air, les facteurs et les hypothèses. S'il manque une donnée,
 l'inspecteur indique laquelle.
 
-## 10.4 Tests
+## 10.4 Page d'accueil
+
+La landing de st-h2o, inspirée de celle de Quantum Core (thème sombre), est
+propre à ce domaine :
+
+| Fichier | Rôle |
+|---|---|
+| `frontend/src/pages/Landing.tsx` | Assemblage : Navbar, sections, Footer. `landing-manifest.json` ne fournit plus que `project`, `domain` et `skin`. |
+| `frontend/src/domain/landing/content.ts` | Tous les textes, en français et en anglais (langue choisie par i18next). |
+| `frontend/src/domain/landing/StLanding.tsx` | Sections : hero, bandeau, piliers, étapes, exemple chiffré, FAQ, capture d'e-mail. |
+| `frontend/src/domain/landing/CascadeFigure.tsx` | Schéma SVG de la ligne de démonstration. |
+| `frontend/src/domain/landing/st-landing.css` | Styles, tous scopés sous `.landing.st`. |
+
+Règles :
+
+- Les chiffres du schéma et de l'exemple sont ceux des cas **T2 et T3**
+  (§11.2). Si ces cas changent, la landing change dans le même commit.
+- La landing ne promet rien que la documentation ne prévoie : pas de
+  pourcentage d'économie générique, pas de garantie, pas de témoignage
+  inventé.
+- La capture d'e-mail réutilise le bloc `EmailCapture` du châssis
+  (`POST /leads`, collecteur de la flotte).
+
+## 10.5 Tests
 
 - `ResultsReport` : rendu à partir d'un `RunResult` figé de T2
   (`__fixtures__/run_t2.json`).
 - `BathCompositionEditor` : changer la base change le sélecteur.
 - Tableau d'évaporation : les colonnes déclarées sont présentes.
+- Landing (`pages/Landing.test.tsx`) : sections présentes, valeurs de T2/T3
+  affichées, bascule FR/EN, envoi de la capture à `POST /leads`, même
+  structure de contenu dans les deux langues.

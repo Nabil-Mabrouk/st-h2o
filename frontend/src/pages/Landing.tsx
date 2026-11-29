@@ -1,16 +1,18 @@
 import { useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import manifest from "../landing-manifest.json";
 import type { LandingManifest } from "../components/blocks/types";
-import Hero from "../components/blocks/Hero";
-import Features from "../components/blocks/Features";
-import Testimonial from "../components/blocks/Testimonial";
-import Faq from "../components/blocks/Faq";
-import Pricing from "../components/blocks/Pricing";
-import EmailCapture from "../components/blocks/EmailCapture";
 import Navbar from "../components/layout/Navbar";
 import Footer from "../components/layout/Footer";
+import StLanding from "../domain/landing/StLanding";
+import { CONTENT, langOf } from "../domain/landing/content";
 import "../landing.css";
+import "../domain/landing/st-landing.css";
 
+// Landing propre à st-h2o. Le contenu vit dans domain/landing/content.ts
+// (FR/EN) ; landing-manifest.json ne fournit plus que project, domain et
+// skin. La capture d'e-mail réutilise le bloc EmailCapture du châssis
+// (POST /leads vers le landing collector de la flotte).
 const data = manifest as LandingManifest;
 
 // URLs explicites par skin (pas de formule générique) : Fraunces a un axe
@@ -31,6 +33,9 @@ export function fontHrefForSkin(skin: string): string {
 }
 
 export default function Landing() {
+  const { i18n } = useTranslation();
+  const lang = langOf(i18n.language);
+
   useEffect(() => {
     const href = fontHrefForSkin(data.skin);
     const preconnect1 = document.createElement("link");
@@ -53,28 +58,11 @@ export default function Landing() {
   }, []);
 
   return (
-    <div className="landing" data-skin={data.skin}>
+    <div className="landing st" data-skin={data.skin} lang={lang}>
       <Navbar />
-      {data.blocks.map((block, i) => {
-        switch (block.type) {
-          case "hero":
-            return <Hero key={i} block={block} heroImage={data.hero_image} />;
-          case "features":
-            return <Features key={i} block={block} />;
-          case "testimonial":
-            return <Testimonial key={i} block={block} />;
-          case "faq":
-            return <Faq key={i} block={block} />;
-          case "pricing":
-            return <Pricing key={i} block={block} />;
-          case "email_capture":
-            return (
-              <EmailCapture key={i} block={block} project={data.project} domain={data.domain} />
-            );
-          default:
-            return null;
-        }
-      })}
+      <main>
+        <StLanding content={CONTENT[lang]} lang={lang} project={data.project} domain={data.domain} />
+      </main>
       <Footer />
     </div>
   );

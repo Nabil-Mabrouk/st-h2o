@@ -1,0 +1,250 @@
+/* Landing st-h2o — direction « cinématique sombre » inspirée de la landing
+   de Quantum Core. Tout est scopé sous .landing.st (racine de Landing.tsx) :
+   aucune autre page n'est affectée. Importé APRÈS landing.css : à
+   spécificité égale, ces règles gagnent. */
+
+.landing.st {
+  --bg: #05070b;
+  --surface: #0b1018;
+  --text: #e6edf5;
+  --muted: #8b98aa;
+  --faint: #5b6778;
+  --border: rgba(255, 255, 255, 0.08);
+  --nav-bg: rgba(5, 7, 11, 0.72);
+  --st-cyan: #38bdf8;
+  --st-indigo: #818cf8;
+  --st-water: #7dd3fc;
+  --st-green: #34d399;
+  --st-amber: #fbbf24;
+  --st-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
+  background: var(--bg);
+  color: var(--text);
+  color-scheme: dark;
+  font-family: var(--font-family-base), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.landing.st ::selection { background: rgba(56, 189, 248, 0.3); }
+
+/* Neutralise la mise en page des sections du châssis (largeur 960px,
+   alternance de fond) : chaque section gère sa propre largeur via .st-wrap. */
+.landing.st section { max-width: none; margin: 0; padding: 0; background: none; }
+.landing.st h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 500; letter-spacing: -0.025em;
+  line-height: 1.1; margin: 0 0 1.25rem;
+}
+.landing.st h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; margin: 0 0 0.6rem; }
+.landing.st a:focus-visible, .landing.st button:focus-visible, .landing.st summary:focus-visible, .landing.st input:focus-visible {
+  outline: 2px solid var(--st-cyan); outline-offset: 3px;
+}
+
+.st-wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; position: relative; }
+.st-narrow { max-width: 820px; }
+.st-center { text-align: center; }
+
+/* ---- Hero ---------------------------------------------------------------- */
+.landing.st .st-hero { position: relative; overflow: hidden; text-align: center; padding: 7rem 0 5rem; }
+.landing.st .st-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 50% 0%, black 30%, transparent 75%);
+}
+.st-glow {
+  position: absolute; left: 50%; top: -30%; width: 1100px; height: 700px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.08) 55%, transparent);
+  pointer-events: none;
+}
+.st-glow--bottom { top: auto; bottom: -60%; }
+.st-hero-inner { z-index: 1; }
+
+.landing.st .st-badge {
+  display: inline-flex; align-items: center; gap: 0.6rem; margin: 0 0 2rem;
+  padding: 0.35rem 0.85rem; border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.25); background: rgba(56, 189, 248, 0.08);
+  color: var(--st-cyan); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+}
+.st-pulse { position: relative; width: 8px; height: 8px; border-radius: 50%; background: var(--st-cyan); }
+.st-pulse::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--st-cyan);
+  animation: st-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes st-ping { 75%, 100% { transform: scale(2.4); opacity: 0; } }
+
+.landing.st .st-hero h1 {
+  font-size: clamp(2.4rem, 6.2vw, 4.75rem); font-weight: 500; letter-spacing: -0.035em;
+  line-height: 1.04; margin: 0 auto 1.75rem; max-width: 17ch;
+}
+.st-strike { color: var(--faint); text-decoration-thickness: 0.09em; text-decoration-color: #3b4555; }
+.st-gradient {
+  background: linear-gradient(90deg, var(--st-cyan), var(--st-indigo));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.landing.st .st-subhead {
+  max-width: 42rem; margin: 0 auto 2.5rem; color: var(--muted);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem); font-weight: 300; line-height: 1.65;
+}
+.st-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; margin-bottom: 2rem; }
+.landing.st .st-btn {
+  padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600;
+  background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+  box-shadow: 0 10px 30px -10px rgba(56, 189, 248, 0.6);
+}
+.st-btn-ghost {
+  display: inline-block; padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 500;
+  color: var(--text); text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.st-btn-ghost:hover { border-color: rgba(255, 255, 255, 0.35); background: rgba(255, 255, 255, 0.04); }
+.st-checks {
+  list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 2rem;
+  font-family: var(--st-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint);
+}
+.st-checks li::before { content: "✓"; color: var(--st-green); margin-right: 0.5rem; }
+
+/* ---- Figure de la cascade ------------------------------------------------ */
+.st-figure-wrap { margin-top: 4.5rem; z-index: 1; }
+.st-window {
+  margin: 0 auto; max-width: 960px; text-align: left; overflow: hidden;
+  background: linear-gradient(180deg, #0d131d, #080c13);
+  border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+  box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(56, 189, 248, 0.04);
+}
+.st-window-bar {
+  display: flex; align-items: center; gap: 0.45rem; padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.02);
+}
+.st-window-bar span { width: 10px; height: 10px; border-radius: 50%; background: #2a3341; }
+.st-window-bar code {
+  margin-left: 0.9rem; padding: 0.2rem 0.6rem; border-radius: 6px; background: rgba(255, 255, 255, 0.04);
+  color: var(--faint); font-family: var(--st-mono); font-size: 0.72rem;
+}
+.st-cascade { display: block; width: 100%; height: auto; padding: 1.25rem 1rem 0.5rem; }
+.st-window figcaption { padding: 0 1.5rem 1.25rem; color: var(--muted); font-size: 0.85rem; }
+
+.st-rail { stroke: #2c3644; stroke-width: 1.5; stroke-dasharray: 2 6; fill: none; }
+.st-flow { fill: none; stroke: var(--st-cyan); stroke-width: 2; stroke-dasharray: 7 6; animation: st-flow 1.6s linear infinite; }
+.st-flow--water { stroke: var(--st-water); }
+.st-flow--return { stroke: var(--st-amber); }
+.st-flow--out { stroke: var(--st-green); }
+@keyframes st-flow { to { stroke-dashoffset: -26; } }
+.st-arrowhead { fill: #c7d2de; }
+.st-liquid-top { stop-color: var(--st-cyan); }
+.st-liquid-bottom { stop-color: var(--st-indigo); }
+.st-tank { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 1.5; }
+.st-tank-name { fill: #c7d2de; font-size: 13px; font-weight: 500; }
+.st-tank-value { fill: #fff; font-size: 26px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.st-tank-unit { fill: #c7d2de; font-size: 14px; font-weight: 400; }
+.st-label { fill: #c7d2de; font-size: 12px; font-family: var(--st-mono); }
+.st-label--muted { fill: var(--faint); }
+.st-label--small { font-size: 10.5px; }
+.st-label--water { fill: var(--st-water); }
+.st-label--return { fill: var(--st-amber); }
+.st-label--out { fill: var(--st-green); }
+
+/* ---- Bandeau « ce que vous laissez derrière vous » ----------------------- */
+.landing.st .st-band { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: rgba(255, 255, 255, 0.015); padding: 2.5rem 0; }
+.landing.st .st-eyebrow {
+  text-align: center; margin: 0 0 1.25rem; color: var(--faint);
+  font-family: var(--st-mono); font-size: 0.78rem; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.st-replaces { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem 2.75rem; }
+.st-replaces li { color: var(--muted); font-size: 1rem; }
+.st-replaces s { text-decoration-color: rgba(251, 113, 133, 0.55); text-decoration-thickness: 2px; }
+
+/* ---- Sections ------------------------------------------------------------ */
+.landing.st .st-section { padding: 7rem 0; }
+.landing.st .st-section--alt { background: #070a10; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.st-section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: 3.5rem; }
+.st-section-head h2 { max-width: 20ch; margin: 0; }
+.landing.st .st-section-head p { max-width: 26rem; margin: 0; color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+.landing.st .st-lead { color: var(--muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+
+/* Bento */
+.st-bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+.st-span-2 { grid-column: span 2; }
+.st-span-3 { grid-column: span 3; }
+.st-span-4 { grid-column: span 4; }
+.st-card {
+  padding: 2rem; border-radius: 24px; border: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+.st-card:hover { border-color: rgba(56, 189, 248, 0.3); transform: translateY(-2px); }
+.landing.st .st-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
+.st-icon {
+  width: 44px; height: 44px; padding: 10px; margin-bottom: 1.5rem; border-radius: 14px;
+  background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.18);
+  fill: none; stroke: var(--st-cyan); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.st-card:nth-child(2) .st-icon { stroke: var(--st-indigo); background: rgba(129, 140, 248, 0.08); border-color: rgba(129, 140, 248, 0.2); }
+.st-card:nth-child(3) .st-icon { stroke: var(--st-water); }
+.st-card:nth-child(4) .st-icon { stroke: var(--st-green); background: rgba(52, 211, 153, 0.08); border-color: rgba(52, 211, 153, 0.2); }
+
+/* Étapes */
+.st-steps { list-style: none; padding: 0; margin: 4rem 0 0; display: grid; gap: 3.5rem; }
+.st-steps li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1.5rem; position: relative; }
+.st-steps li:not(:last-child)::after {
+  content: ""; position: absolute; left: 1.4rem; top: 2.2rem; bottom: -3rem; width: 1px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.5), transparent);
+}
+.st-step-num { font-family: var(--st-mono); font-weight: 800; color: var(--st-cyan); font-size: 1rem; padding-top: 0.15rem; }
+.landing.st .st-steps h3 { font-size: 1.5rem; font-weight: 500; }
+.landing.st .st-steps p { color: var(--muted); line-height: 1.7; max-width: 34rem; }
+
+/* Exemple chiffré */
+.st-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 18px; background: rgba(255, 255, 255, 0.02); }
+.st-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.st-table th, .st-table td { padding: 1rem 1.25rem; text-align: right; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.st-table tbody tr:last-child th, .st-table tbody tr:last-child td { border-bottom: none; }
+.st-table thead th { color: var(--faint); font-family: var(--st-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.st-table tbody th { text-align: left; font-weight: 500; color: var(--text); white-space: normal; }
+.st-table td { font-family: var(--st-mono); font-size: 1rem; }
+.st-diff td:last-child { color: var(--st-green); }
+.st-unit { color: var(--faint); font-size: 0.8em; }
+.landing.st .st-takeaway { margin-top: 2rem; padding: 0.25rem 0 0.25rem 1.25rem; border-left: 2px solid var(--st-cyan); color: var(--text); line-height: 1.7; }
+
+/* FAQ */
+.st-faq { margin-top: 2rem; }
+.st-faq details { border-bottom: 1px solid var(--border); padding: 1.25rem 0; }
+.st-faq summary { cursor: pointer; font-weight: 500; font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.st-faq summary::-webkit-details-marker { display: none; }
+.st-faq summary::after { content: "+"; color: var(--st-cyan); font-family: var(--st-mono); }
+.st-faq details[open] summary::after { content: "−"; }
+.landing.st .st-faq p { margin: 0.9rem 0 0; color: var(--muted); line-height: 1.7; }
+
+/* Capture d'e-mail (bloc EmailCapture du châssis) */
+.st-capture { position: relative; overflow: hidden; }
+.landing.st .st-capture .capture { position: relative; z-index: 1; padding: 8rem 1.5rem; max-width: 720px; margin: 0 auto; }
+.landing.st .st-capture .capture h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); }
+.landing.st .st-capture .capture p { color: var(--muted); }
+.landing.st .st-capture form { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin: 2rem 0 1rem; }
+.landing.st .st-capture input[type="email"] {
+  flex: 1 1 260px; max-width: 360px; padding: 0.85rem 1.2rem; border-radius: 999px; font: inherit;
+  color: var(--text); background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.landing.st .st-capture input[type="email"]::placeholder { color: var(--faint); }
+.landing.st .st-capture .btn {
+  padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 600;
+  background: linear-gradient(90deg, #0ea5e9, #6366f1); color: #fff;
+}
+.landing.st .st-capture small { color: var(--faint); font-family: var(--st-mono); font-size: 0.72rem; letter-spacing: 0.06em; }
+
+/* ---- Adaptation mobile et accessibilité ---------------------------------- */
+/* Sur petit écran, le schéma garde une taille lisible et défile
+   horizontalement plutôt que de réduire ses libellés à quelques pixels. */
+.st-cascade-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+  .st-cascade { min-width: 620px; }
+}
+@media (max-width: 820px) {
+  .st-bento { grid-template-columns: 1fr; }
+  .st-span-2, .st-span-3, .st-span-4 { grid-column: auto; }
+  .landing.st .st-section { padding: 5rem 0; }
+  .landing.st .st-hero { padding: 5rem 0 3.5rem; }
+  .st-steps li { grid-template-columns: 3.5rem 1fr; gap: 1rem; }
+  .st-steps li:not(:last-child)::after { left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .st-flow, .st-pulse::after { animation: none; }
+  .st-card, .st-card:hover { transition: none; transform: none; }
+}
