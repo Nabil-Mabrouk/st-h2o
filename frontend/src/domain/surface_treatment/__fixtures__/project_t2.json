@@ -1,0 +1,213 @@
+{
+ "id": 1,
+ "domain_id": "surface_treatment",
+ "name": "T2",
+ "description": null,
+ "revision": 14,
+ "created_at": "2026-11-29T12:07:31",
+ "updated_at": "2026-11-29T12:07:31",
+ "properties": {
+  "operating_hours_per_year": 4000
+ },
+ "systems": [
+  {
+   "id": 1,
+   "type": "LINE",
+   "name": "Ligne 1",
+   "position": 0,
+   "properties": {}
+  }
+ ],
+ "nodes": [
+  {
+   "id": 1,
+   "type": "WATER_SOURCE",
+   "name": "Eau",
+   "system_id": null,
+   "position": 0,
+   "properties": {},
+   "computed": {}
+  },
+  {
+   "id": 2,
+   "type": "NETWORK",
+   "name": "Réseau",
+   "system_id": null,
+   "position": 1,
+   "properties": {
+    "category": "PHYSICO_CHEMICAL"
+   },
+   "computed": {}
+  },
+  {
+   "id": 3,
+   "type": "PROCESS_BATH",
+   "name": "P",
+   "system_id": 1,
+   "position": 0,
+   "properties": {
+    "level_control": "MAKEUP_AUTO",
+    "evaporation": {
+     "mode": "entered",
+     "value": 10
+    },
+    "components": [
+     {
+      "ion": 1,
+      "value": 40,
+      "basis": "G_PER_L_ION"
+     }
+    ]
+   },
+   "computed": {
+    "evaporation": {
+     "value": 10.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   }
+  },
+  {
+   "id": 4,
+   "type": "RINSE",
+   "name": "R1",
+   "system_id": 1,
+   "position": 1,
+   "properties": {
+    "level_control": "OVERFLOW",
+    "evaporation": {
+     "mode": "entered",
+     "value": 0
+    }
+   },
+   "computed": {
+    "evaporation": {
+     "value": 0.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   }
+  },
+  {
+   "id": 5,
+   "type": "RINSE",
+   "name": "R2",
+   "system_id": 1,
+   "position": 2,
+   "properties": {
+    "level_control": "OVERFLOW",
+    "evaporation": {
+     "mode": "entered",
+     "value": 0
+    }
+   },
+   "computed": {
+    "evaporation": {
+     "value": 0.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   }
+  }
+ ],
+ "edges": [
+  {
+   "id": 1,
+   "type": "MAKEUP",
+   "source_id": 1,
+   "target_id": 3,
+   "properties": {
+    "mode": "AUTO"
+   }
+  },
+  {
+   "id": 2,
+   "type": "MAKEUP",
+   "source_id": 1,
+   "target_id": 5,
+   "properties": {
+    "mode": "FIXED",
+    "flow": 200
+   }
+  },
+  {
+   "id": 3,
+   "type": "OVERFLOW",
+   "source_id": 5,
+   "target_id": 4,
+   "properties": {}
+  },
+  {
+   "id": 4,
+   "type": "OVERFLOW",
+   "source_id": 4,
+   "target_id": 2,
+   "properties": {}
+  },
+  {
+   "id": 5,
+   "type": "TRANSFER",
+   "source_id": 4,
+   "target_id": 3,
+   "properties": {
+    "mode": "FIXED",
+    "flow": 10
+   }
+  }
+ ],
+ "sequences": [
+  {
+   "id": 1,
+   "system_id": 1,
+   "name": "Gamme",
+   "position": 0,
+   "properties": {
+    "production_rate": 50,
+    "drag_out": 0.3
+   },
+   "steps": [
+    {
+     "id": 1,
+     "position": 0,
+     "node_id": 3,
+     "properties": {}
+    },
+    {
+     "id": 2,
+     "position": 1,
+     "node_id": 4,
+     "properties": {}
+    },
+    {
+     "id": 3,
+     "position": 2,
+     "node_id": 5,
+     "properties": {}
+    }
+   ]
+  }
+ ],
+ "input_hash": "98d977924b6dc0be9d14c0e90cb8bb8c550fcab283d06055548872f542b72bfa",
+ "last_run": {
+  "id": 1,
+  "created_at": "2026-11-29T12:07:31",
+  "status": "ok",
+  "revision": 14,
+  "engine_version": "0.1.0",
+  "input_hash": "98d977924b6dc0be9d14c0e90cb8bb8c550fcab283d06055548872f542b72bfa",
+  "duration_ms": 1,
+  "is_current": true
+ }
+}

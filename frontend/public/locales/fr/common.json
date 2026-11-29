@@ -278,5 +278,192 @@
       "lifecycle": "Cycle de vie",
       "maintenance": "Maintenance"
     }
+  },
+  "qcore": {
+    "nav": {
+      "projects": "Études",
+      "library": "Bibliothèque"
+    },
+    "actions": "Actions",
+    "add": "Ajouter",
+    "breadcrumb": "Fil d'Ariane",
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "confirmDelete": "Supprimer définitivement cet élément ?",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "inspector": "Inspecteur",
+    "libraryItemRef": "Élément de bibliothèque #{{id}} : voir l'onglet Bibliothèque.",
+    "loading": "Chargement…",
+    "moveDown": "Descendre",
+    "moveUp": "Monter",
+    "name": "Nom",
+    "networkError": "Le serveur est injoignable. Réessayez.",
+    "notFound": "Objet introuvable.",
+    "referencedDelete": "Suppression refusée : l'élément est encore utilisé. Retirez d'abord ces références :",
+    "reload": "Recharger",
+    "remove": "Retirer",
+    "revision": "révision {{revision}}",
+    "save": "Enregistrer",
+    "saving": "Enregistrement…",
+    "staleRevision": "L'étude a été modifiée ailleurs. Rechargez avant de continuer.",
+    "unsaved": "Modifications non enregistrées",
+    "views": "Vues",
+    "view": {
+      "SYNOPTIC": "Synoptique",
+      "SEQUENCES": "Séquences",
+      "TABLES": "Tableaux",
+      "LIBRARY": "Bibliothèque",
+      "RESULTS": "Résultats",
+      "GRAPH": "Graphe"
+    },
+    "kind": {
+      "project": "Étude",
+      "system": "Système",
+      "node": "Nœud",
+      "edge": "Liaison",
+      "sequence": "Séquence",
+      "step": "Étape",
+      "library_item": "Élément de bibliothèque",
+      "composition": "Composition"
+    },
+    "status": {
+      "ok": "Calcul réussi",
+      "warning": "Calcul réussi, avec avertissements",
+      "incomplete": "Données incomplètes",
+      "inconsistent": "Données incohérentes",
+      "no_solution": "Pas de solution",
+      "error": "Erreur du calcul"
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Avertissement",
+      "error": "Erreur"
+    },
+    "field": {
+      "yes": "Oui",
+      "no": "Non",
+      "notANumber": "Nombre invalide",
+      "useSuggested": "Utiliser la valeur suggérée",
+      "requiredForRun": "Requis pour le calcul",
+      "search": "Rechercher",
+      "unknownItem": "introuvable"
+    },
+    "collection": {
+      "add": "Ajouter une ligne",
+      "empty": "Aucune ligne."
+    },
+    "computed": {
+      "origin": {
+        "computed": "calculée",
+        "entered": "saisie",
+        "ignored": "ignorée"
+      },
+      "mode": "mode",
+      "mode_computed": "Calculée",
+      "mode_entered": "Saisie",
+      "mode_ignored": "Ignorée",
+      "unavailable": "non calculable",
+      "afterSave": "Valeur résolue après l'enregistrement.",
+      "missing": "Données manquantes pour le calcul :",
+      "details": "Paramètres utilisés",
+      "assumptions": "Hypothèses",
+      "ofProject": "étude"
+    },
+    "project": {
+      "settings": "Paramètres de l'étude",
+      "notFound": "Étude introuvable."
+    },
+    "projects": {
+      "title": "Études",
+      "newName": "Nom de la nouvelle étude",
+      "domain": "Domaine",
+      "create": "Créer l'étude",
+      "empty": "Aucune étude pour l'instant.",
+      "updated": "Modifiée le",
+      "lastRun": "Dernier calcul",
+      "confirmDelete": "Supprimer l'étude « {{name}} » et tous ses calculs ?"
+    },
+    "system": {
+      "type": "Type de système",
+      "newName": "Nom du nouveau système"
+    },
+    "node": {
+      "type": "Type"
+    },
+    "synoptic": {
+      "outside": "Hors système",
+      "emptySystem": "Aucun nœud.",
+      "noSystem": "Aucun système : créez-en un.",
+      "orderHint": "L'ordre des nœuds dans un système ne modifie pas l'ordre des étapes ({{sequences}})."
+    },
+    "edges": {
+      "title": "Liaisons",
+      "empty": "Aucune liaison.",
+      "source": "Source",
+      "target": "Destination",
+      "type": "Type",
+      "fields": "Champs",
+      "sketch": "Tracé des liaisons"
+    },
+    "edge": {
+      "noFields": "Ce type de liaison n'a pas de champ."
+    },
+    "sequences": {
+      "noSteps": "Aucune étape."
+    },
+    "tables": {
+      "empty": "Aucune ligne pour ce tableau.",
+      "none": "Aucun tableau déclaré.",
+      "selectAll": "Tout sélectionner",
+      "select": "Sélectionner",
+      "applyToSelection": "Appliquer à la sélection",
+      "column": "Colonne",
+      "value": "Valeur",
+      "apply": "Appliquer"
+    },
+    "library": {
+      "title": "Bibliothèque",
+      "none": "Aucune bibliothèque.",
+      "empty": "Aucun élément.",
+      "newItem": "Nouvel élément",
+      "components": "Composants",
+      "component": "Composant",
+      "coefficient": "Coefficient",
+      "source": "Source de la donnée",
+      "scope": "Portée",
+      "shared": "Partagé",
+      "mine": "Personnel",
+      "inUse": "Suppression refusée, élément utilisé par :"
+    },
+    "results": {
+      "run": "Calculer",
+      "running": "Calcul en cours…",
+      "none": "Aucun calcul pour l'instant.",
+      "stale": "Résultat périmé : l'étude a changé depuis ce calcul.",
+      "diagnostics": "Diagnostics",
+      "title": "Résultats",
+      "noFigures": "Aucun chiffre n'est affiché tant que les diagnostics bloquants ne sont pas levés.",
+      "assumptions": "Hypothèses",
+      "noAssumptions": "Aucune hypothèse.",
+      "checks": "Contrôles de bilan",
+      "checksOk": "tous satisfaits",
+      "checksFailed": "{{count}} non satisfait(s)",
+      "check": "Contrôle",
+      "residual": "Écart",
+      "tolerance": "Tolérance",
+      "passed": "Satisfait",
+      "openRef": "Ouvrir",
+      "history": "Historique des calculs",
+      "current": "à jour",
+      "runMeta": "Calcul n° {{id}} du {{date}} · révision {{revision}} · moteur {{version}}"
+    },
+    "run": {
+      "title": "Calcul n° {{id}}",
+      "backToProject": "Retour à l'étude",
+      "notFound": "Calcul introuvable.",
+      "inputs": "Entrées figées",
+      "meta": "Métadonnées"
+    }
   }
 }

@@ -1,0 +1,1501 @@
+{
+ "id": "surface_treatment",
+ "version": "1.0.0",
+ "name": {
+  "fr": "Traitement de surface",
+  "en": "Surface treatment"
+ },
+ "ui": {
+  "enabled_views": [
+   "SYNOPTIC",
+   "SEQUENCES",
+   "TABLES",
+   "LIBRARY",
+   "RESULTS"
+  ],
+  "default_view": "SYNOPTIC",
+  "tables": [
+   {
+    "id": "evaporation",
+    "label": {
+     "fr": "Évaporation des cuves",
+     "en": "Tank evaporation"
+    },
+    "node_types": [
+     "PROCESS_BATH",
+     "RINSE"
+    ],
+    "columns": [
+     "length",
+     "width",
+     "temperature",
+     "ventilation",
+     "agitation",
+     "cover",
+     "evaporation"
+    ]
+   }
+  ]
+ },
+ "project_groups": [
+  {
+   "id": "general",
+   "label": {
+    "fr": "Général",
+    "en": "General"
+   },
+   "fields": [
+    {
+     "id": "operating_hours_per_year",
+     "label": {
+      "fr": "Heures de production par an",
+      "en": "Operating hours per year"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "quantity",
+     "unit": "h/an",
+     "min": 0.0,
+     "max": null
+    },
+    {
+     "id": "tracked_species",
+     "label": {
+      "fr": "Espèces suivies",
+      "en": "Tracked species"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "collection",
+     "fields": [
+      {
+       "id": "ion",
+       "label": {
+        "fr": "Espèce",
+        "en": "Species"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "library_ref",
+       "library_id": "ions"
+      }
+     ],
+     "max_items": 50
+    }
+   ]
+  },
+  {
+   "id": "workshop",
+   "label": {
+    "fr": "Atelier",
+    "en": "Workshop"
+   },
+   "fields": [
+    {
+     "id": "ambient_temperature",
+     "label": {
+      "fr": "Température ambiante",
+      "en": "Ambient temperature"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "quantity",
+     "unit": "°C",
+     "min": -20.0,
+     "max": null
+    },
+    {
+     "id": "ambient_relative_humidity",
+     "label": {
+      "fr": "Humidité relative",
+      "en": "Relative humidity"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "number",
+     "min": 0.0,
+     "max": 1.0
+    },
+    {
+     "id": "default_ventilation",
+     "label": {
+      "fr": "Ventilation par défaut",
+      "en": "Default ventilation"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "select",
+     "options": [
+      {
+       "value": "NONE",
+       "label": {
+        "fr": "Aucune",
+        "en": "None"
+       }
+      },
+      {
+       "value": "LATERAL_EXHAUST",
+       "label": {
+        "fr": "Aspiration latérale",
+        "en": "Lateral exhaust"
+       }
+      },
+      {
+       "value": "PUSH_PULL",
+       "label": {
+        "fr": "Soufflage-aspiration",
+        "en": "Push-pull"
+       }
+      },
+      {
+       "value": "CUSTOM",
+       "label": {
+        "fr": "Vitesse d'air saisie",
+        "en": "Custom air velocity"
+       }
+      }
+     ]
+    },
+    {
+     "id": "evaporation_calibration",
+     "label": {
+      "fr": "Calage de l'évaporation",
+      "en": "Evaporation calibration"
+     },
+     "help": null,
+     "required": false,
+     "summary": false,
+     "suggested": null,
+     "type": "number",
+     "min": 0.0,
+     "max": null
+    }
+   ]
+  }
+ ],
+ "system_types": [
+  {
+   "id": "LINE",
+   "label": {
+    "fr": "Ligne",
+    "en": "Line"
+   },
+   "groups": []
+  }
+ ],
+ "node_types": [
+  {
+   "id": "PROCESS_BATH",
+   "label": {
+    "fr": "Bain de traitement",
+    "en": "Process bath"
+   },
+   "description": null,
+   "icon": "flask",
+   "color": "amber",
+   "in_system": true,
+   "groups": [
+    {
+     "id": "general",
+     "label": {
+      "fr": "Général",
+      "en": "General"
+     },
+     "fields": [
+      {
+       "id": "volume",
+       "label": {
+        "fr": "Volume utile",
+        "en": "Working volume"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "L",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "length",
+       "label": {
+        "fr": "Longueur",
+        "en": "Length"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "mm",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "width",
+       "label": {
+        "fr": "Largeur",
+        "en": "Width"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "mm",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "temperature",
+       "label": {
+        "fr": "Température",
+        "en": "Temperature"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "°C",
+       "min": -20.0,
+       "max": null
+      }
+     ]
+    },
+    {
+     "id": "level",
+     "label": {
+      "fr": "Niveau",
+      "en": "Level"
+     },
+     "fields": [
+      {
+       "id": "level_control",
+       "label": {
+        "fr": "Régulation de niveau",
+        "en": "Level control"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": "MAKEUP_AUTO",
+       "type": "select",
+       "options": [
+        {
+         "value": "MAKEUP_AUTO",
+         "label": {
+          "fr": "Appoint régulé",
+          "en": "Automatic make-up"
+         }
+        },
+        {
+         "value": "OVERFLOW",
+         "label": {
+          "fr": "Surverse",
+          "en": "Overflow"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "evaporation_group",
+     "label": {
+      "fr": "Évaporation",
+      "en": "Evaporation"
+     },
+     "fields": [
+      {
+       "id": "evaporation",
+       "label": {
+        "fr": "Évaporation",
+        "en": "Evaporation"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "computed",
+       "unit": "L/h",
+       "function": "evaporation",
+       "depends_on": [
+        "length",
+        "width",
+        "temperature",
+        "project.ambient_temperature",
+        "project.ambient_relative_humidity"
+       ],
+       "uses": [
+        "ventilation",
+        "air_velocity",
+        "agitation",
+        "cover",
+        "water_activity",
+        "project.default_ventilation",
+        "project.evaporation_calibration"
+       ],
+       "overridable": true,
+       "allow_ignore": true,
+       "min": 0.0
+      },
+      {
+       "id": "ventilation",
+       "label": {
+        "fr": "Ventilation",
+        "en": "Ventilation"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "NONE",
+         "label": {
+          "fr": "Aucune",
+          "en": "None"
+         }
+        },
+        {
+         "value": "LATERAL_EXHAUST",
+         "label": {
+          "fr": "Aspiration latérale",
+          "en": "Lateral exhaust"
+         }
+        },
+        {
+         "value": "PUSH_PULL",
+         "label": {
+          "fr": "Soufflage-aspiration",
+          "en": "Push-pull"
+         }
+        },
+        {
+         "value": "CUSTOM",
+         "label": {
+          "fr": "Vitesse d'air saisie",
+          "en": "Custom air velocity"
+         }
+        }
+       ]
+      },
+      {
+       "id": "air_velocity",
+       "label": {
+        "fr": "Vitesse d'air",
+        "en": "Air velocity"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "m/s",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "agitation",
+       "label": {
+        "fr": "Agitation",
+        "en": "Agitation"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "NONE",
+         "label": {
+          "fr": "Aucune",
+          "en": "None"
+         }
+        },
+        {
+         "value": "AIR",
+         "label": {
+          "fr": "Air",
+          "en": "Air"
+         }
+        },
+        {
+         "value": "MECHANICAL",
+         "label": {
+          "fr": "Mécanique",
+          "en": "Mechanical"
+         }
+        }
+       ]
+      },
+      {
+       "id": "cover",
+       "label": {
+        "fr": "Couvercle",
+        "en": "Cover"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "boolean"
+      },
+      {
+       "id": "water_activity",
+       "label": {
+        "fr": "Activité de l'eau",
+        "en": "Water activity"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "number",
+       "min": 0.0,
+       "max": 1.0
+      },
+      {
+       "id": "heated_hours_per_year",
+       "label": {
+        "fr": "Heures chauffées par an",
+        "en": "Heated hours per year"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "h/an",
+       "min": 0.0,
+       "max": null
+      }
+     ]
+    },
+    {
+     "id": "composition",
+     "label": {
+      "fr": "Composition",
+      "en": "Composition"
+     },
+     "fields": [
+      {
+       "id": "components",
+       "label": {
+        "fr": "Composition",
+        "en": "Composition"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "collection",
+       "fields": [
+        {
+         "id": "product",
+         "label": {
+          "fr": "Produit",
+          "en": "Product"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "library_ref",
+         "library_id": "products"
+        },
+        {
+         "id": "ion",
+         "label": {
+          "fr": "Espèce",
+          "en": "Species"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "library_ref",
+         "library_id": "ions"
+        },
+        {
+         "id": "value",
+         "label": {
+          "fr": "Consigne",
+          "en": "Setpoint"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "number",
+         "min": 0.0,
+         "max": null
+        },
+        {
+         "id": "basis",
+         "label": {
+          "fr": "Base",
+          "en": "Basis"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "select",
+         "options": [
+          {
+           "value": "G_PER_L_PRODUCT",
+           "label": {
+            "fr": "g de produit / L",
+            "en": "g product / L"
+           }
+          },
+          {
+           "value": "ML_PER_L_PRODUCT",
+           "label": {
+            "fr": "mL de produit / L",
+            "en": "mL product / L"
+           }
+          },
+          {
+           "value": "G_PER_L_ION",
+           "label": {
+            "fr": "g d'espèce / L",
+            "en": "g species / L"
+           }
+          }
+         ]
+        }
+       ],
+       "max_items": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "RINSE",
+   "label": {
+    "fr": "Rinçage",
+    "en": "Rinse"
+   },
+   "description": null,
+   "icon": "droplets",
+   "color": "sky",
+   "in_system": true,
+   "groups": [
+    {
+     "id": "general",
+     "label": {
+      "fr": "Général",
+      "en": "General"
+     },
+     "fields": [
+      {
+       "id": "volume",
+       "label": {
+        "fr": "Volume utile",
+        "en": "Working volume"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "L",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "length",
+       "label": {
+        "fr": "Longueur",
+        "en": "Length"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "mm",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "width",
+       "label": {
+        "fr": "Largeur",
+        "en": "Width"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "mm",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "temperature",
+       "label": {
+        "fr": "Température",
+        "en": "Temperature"
+       },
+       "help": "Absente : température ambiante.",
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "°C",
+       "min": -20.0,
+       "max": null
+      }
+     ]
+    },
+    {
+     "id": "level",
+     "label": {
+      "fr": "Niveau",
+      "en": "Level"
+     },
+     "fields": [
+      {
+       "id": "level_control",
+       "label": {
+        "fr": "Régulation de niveau",
+        "en": "Level control"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": "OVERFLOW",
+       "type": "select",
+       "options": [
+        {
+         "value": "MAKEUP_AUTO",
+         "label": {
+          "fr": "Appoint régulé",
+          "en": "Automatic make-up"
+         }
+        },
+        {
+         "value": "OVERFLOW",
+         "label": {
+          "fr": "Surverse",
+          "en": "Overflow"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "evaporation_group",
+     "label": {
+      "fr": "Évaporation",
+      "en": "Evaporation"
+     },
+     "fields": [
+      {
+       "id": "evaporation",
+       "label": {
+        "fr": "Évaporation",
+        "en": "Evaporation"
+       },
+       "help": null,
+       "required": false,
+       "summary": true,
+       "suggested": null,
+       "type": "computed",
+       "unit": "L/h",
+       "function": "evaporation",
+       "depends_on": [
+        "length",
+        "width",
+        "project.ambient_temperature",
+        "project.ambient_relative_humidity"
+       ],
+       "uses": [
+        "temperature",
+        "ventilation",
+        "air_velocity",
+        "agitation",
+        "cover",
+        "water_activity",
+        "project.default_ventilation",
+        "project.evaporation_calibration"
+       ],
+       "overridable": true,
+       "allow_ignore": true,
+       "min": 0.0
+      },
+      {
+       "id": "ventilation",
+       "label": {
+        "fr": "Ventilation",
+        "en": "Ventilation"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "NONE",
+         "label": {
+          "fr": "Aucune",
+          "en": "None"
+         }
+        },
+        {
+         "value": "LATERAL_EXHAUST",
+         "label": {
+          "fr": "Aspiration latérale",
+          "en": "Lateral exhaust"
+         }
+        },
+        {
+         "value": "PUSH_PULL",
+         "label": {
+          "fr": "Soufflage-aspiration",
+          "en": "Push-pull"
+         }
+        },
+        {
+         "value": "CUSTOM",
+         "label": {
+          "fr": "Vitesse d'air saisie",
+          "en": "Custom air velocity"
+         }
+        }
+       ]
+      },
+      {
+       "id": "air_velocity",
+       "label": {
+        "fr": "Vitesse d'air",
+        "en": "Air velocity"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "m/s",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "agitation",
+       "label": {
+        "fr": "Agitation",
+        "en": "Agitation"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "NONE",
+         "label": {
+          "fr": "Aucune",
+          "en": "None"
+         }
+        },
+        {
+         "value": "AIR",
+         "label": {
+          "fr": "Air",
+          "en": "Air"
+         }
+        },
+        {
+         "value": "MECHANICAL",
+         "label": {
+          "fr": "Mécanique",
+          "en": "Mechanical"
+         }
+        }
+       ]
+      },
+      {
+       "id": "cover",
+       "label": {
+        "fr": "Couvercle",
+        "en": "Cover"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "boolean"
+      },
+      {
+       "id": "water_activity",
+       "label": {
+        "fr": "Activité de l'eau",
+        "en": "Water activity"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "number",
+       "min": 0.0,
+       "max": 1.0
+      },
+      {
+       "id": "heated_hours_per_year",
+       "label": {
+        "fr": "Heures chauffées par an",
+        "en": "Heated hours per year"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "h/an",
+       "min": 0.0,
+       "max": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "WATER_SOURCE",
+   "label": {
+    "fr": "Eau d'appoint",
+    "en": "Make-up water"
+   },
+   "description": null,
+   "icon": "faucet",
+   "color": "blue",
+   "in_system": false,
+   "groups": [
+    {
+     "id": "quality",
+     "label": {
+      "fr": "Qualité",
+      "en": "Quality"
+     },
+     "fields": [
+      {
+       "id": "quality",
+       "label": {
+        "fr": "Teneurs",
+        "en": "Contents"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "collection",
+       "fields": [
+        {
+         "id": "ion",
+         "label": {
+          "fr": "Espèce",
+          "en": "Species"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "library_ref",
+         "library_id": "ions"
+        },
+        {
+         "id": "concentration",
+         "label": {
+          "fr": "Concentration",
+          "en": "Concentration"
+         },
+         "help": null,
+         "required": false,
+         "summary": false,
+         "suggested": null,
+         "type": "quantity",
+         "unit": "g/L",
+         "min": 0.0,
+         "max": null
+        }
+       ],
+       "max_items": 50
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "NETWORK",
+   "label": {
+    "fr": "Réseau d'effluents",
+    "en": "Effluent network"
+   },
+   "description": null,
+   "icon": "pipe",
+   "color": "stone",
+   "in_system": false,
+   "groups": [
+    {
+     "id": "general",
+     "label": {
+      "fr": "Général",
+      "en": "General"
+     },
+     "fields": [
+      {
+       "id": "category",
+       "label": {
+        "fr": "Catégorie",
+        "en": "Category"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "PHYSICO_CHEMICAL",
+         "label": {
+          "fr": "Physico-chimique",
+          "en": "Physico-chemical"
+         }
+        },
+        {
+         "value": "CONCENTRATES",
+         "label": {
+          "fr": "Concentrés",
+          "en": "Concentrates"
+         }
+        },
+        {
+         "value": "EVAPORATOR",
+         "label": {
+          "fr": "Évaporateur",
+          "en": "Evaporator"
+         }
+        },
+        {
+         "value": "INTERNAL_RECYCLING",
+         "label": {
+          "fr": "Recyclage interne",
+          "en": "Internal recycling"
+         }
+        },
+        {
+         "value": "OTHER",
+         "label": {
+          "fr": "Autre",
+          "en": "Other"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "edge_types": [
+  {
+   "id": "MAKEUP",
+   "label": {
+    "fr": "Appoint d'eau",
+    "en": "Water make-up"
+   },
+   "color": "blue",
+   "source_types": [
+    "WATER_SOURCE"
+   ],
+   "target_types": [
+    "PROCESS_BATH",
+    "RINSE"
+   ],
+   "max_out_per_source": null,
+   "groups": [
+    {
+     "id": "flow",
+     "label": {
+      "fr": "Débit",
+      "en": "Flow"
+     },
+     "fields": [
+      {
+       "id": "mode",
+       "label": {
+        "fr": "Mode",
+        "en": "Mode"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "FIXED",
+         "label": {
+          "fr": "Débit fixé",
+          "en": "Fixed flow"
+         }
+        },
+        {
+         "value": "AUTO",
+         "label": {
+          "fr": "Régulé (calculé)",
+          "en": "Automatic (computed)"
+         }
+        }
+       ]
+      },
+      {
+       "id": "flow",
+       "label": {
+        "fr": "Débit",
+        "en": "Flow"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "L/h",
+       "min": 0.0,
+       "max": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "OVERFLOW",
+   "label": {
+    "fr": "Surverse ou cascade",
+    "en": "Overflow or cascade"
+   },
+   "color": "sky",
+   "source_types": [
+    "PROCESS_BATH",
+    "RINSE"
+   ],
+   "target_types": [
+    "PROCESS_BATH",
+    "RINSE",
+    "NETWORK"
+   ],
+   "max_out_per_source": 1,
+   "groups": []
+  },
+  {
+   "id": "TRANSFER",
+   "label": {
+    "fr": "Pompage",
+    "en": "Transfer"
+   },
+   "color": "violet",
+   "source_types": [
+    "PROCESS_BATH",
+    "RINSE"
+   ],
+   "target_types": [
+    "PROCESS_BATH",
+    "RINSE",
+    "NETWORK"
+   ],
+   "max_out_per_source": null,
+   "groups": [
+    {
+     "id": "flow",
+     "label": {
+      "fr": "Débit",
+      "en": "Flow"
+     },
+     "fields": [
+      {
+       "id": "mode",
+       "label": {
+        "fr": "Mode",
+        "en": "Mode"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "select",
+       "options": [
+        {
+         "value": "FIXED",
+         "label": {
+          "fr": "Débit fixé",
+          "en": "Fixed flow"
+         }
+        },
+        {
+         "value": "AUTO",
+         "label": {
+          "fr": "Régulé (calculé)",
+          "en": "Automatic (computed)"
+         }
+        }
+       ]
+      },
+      {
+       "id": "flow",
+       "label": {
+        "fr": "Débit",
+        "en": "Flow"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "L/h",
+       "min": 0.0,
+       "max": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "DUMP",
+   "label": {
+    "fr": "Vidange périodique",
+    "en": "Periodic dump"
+   },
+   "color": "stone",
+   "source_types": [
+    "PROCESS_BATH",
+    "RINSE"
+   ],
+   "target_types": [
+    "NETWORK"
+   ],
+   "max_out_per_source": 1,
+   "groups": [
+    {
+     "id": "dump",
+     "label": {
+      "fr": "Vidange",
+      "en": "Dump"
+     },
+     "fields": [
+      {
+       "id": "frequency",
+       "label": {
+        "fr": "Fréquence",
+        "en": "Frequency"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "/an",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "volume_fraction",
+       "label": {
+        "fr": "Fraction du volume",
+        "en": "Volume fraction"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "number",
+       "min": 0.0,
+       "max": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sequence": {
+  "label": {
+   "fr": "Gamme",
+   "en": "Process route"
+  },
+  "step_label": {
+   "fr": "Étape",
+   "en": "Step"
+  },
+  "step_node_types": [
+   "PROCESS_BATH",
+   "RINSE"
+  ],
+  "groups": [
+   {
+    "id": "route",
+    "label": {
+     "fr": "Gamme",
+     "en": "Route"
+    },
+    "fields": [
+     {
+      "id": "production_rate",
+      "label": {
+       "fr": "Cadence",
+       "en": "Production rate"
+      },
+      "help": null,
+      "required": true,
+      "summary": false,
+      "suggested": null,
+      "type": "quantity",
+      "unit": "m²/h",
+      "min": 0.0,
+      "max": null
+     },
+     {
+      "id": "drag_out",
+      "label": {
+       "fr": "Entraînement",
+       "en": "Drag-out"
+      },
+      "help": null,
+      "required": true,
+      "summary": false,
+      "suggested": null,
+      "type": "quantity",
+      "unit": "L/m²",
+      "min": 0.0,
+      "max": null
+     }
+    ]
+   }
+  ],
+  "step_groups": [
+   {
+    "id": "step",
+    "label": {
+     "fr": "Étape",
+     "en": "Step"
+    },
+    "fields": [
+     {
+      "id": "drag_out_override",
+      "label": {
+       "fr": "Entraînement en sortie",
+       "en": "Drag-out override"
+      },
+      "help": null,
+      "required": false,
+      "summary": false,
+      "suggested": null,
+      "type": "quantity",
+      "unit": "L/m²",
+      "min": 0.0,
+      "max": null
+     },
+     {
+      "id": "dwell_time",
+      "label": {
+       "fr": "Temps de séjour",
+       "en": "Dwell time"
+      },
+      "help": null,
+      "required": false,
+      "summary": false,
+      "suggested": null,
+      "type": "quantity",
+      "unit": "s",
+      "min": 0.0,
+      "max": null
+     }
+    ]
+   }
+  ]
+ },
+ "libraries": [
+  {
+   "id": "ions",
+   "label": {
+    "fr": "Espèces",
+    "en": "Species"
+   },
+   "kind": "simple",
+   "component_library": null,
+   "key_label": {
+    "fr": "Symbole",
+    "en": "Symbol"
+   },
+   "groups": [
+    {
+     "id": "props",
+     "label": {
+      "fr": "Propriétés",
+      "en": "Properties"
+     },
+     "fields": [
+      {
+       "id": "charge",
+       "label": {
+        "fr": "Charge",
+        "en": "Charge"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "number",
+       "min": null,
+       "max": null
+      },
+      {
+       "id": "molar_mass",
+       "label": {
+        "fr": "Masse molaire",
+        "en": "Molar mass"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "g/mol",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "conservative",
+       "label": {
+        "fr": "Conservative",
+        "en": "Conservative"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "boolean"
+      }
+     ]
+    }
+   ],
+   "composition_groups": []
+  },
+  {
+   "id": "products",
+   "label": {
+    "fr": "Produits",
+    "en": "Products"
+   },
+   "kind": "compound",
+   "component_library": "ions",
+   "key_label": {
+    "fr": "Code",
+    "en": "Code"
+   },
+   "groups": [
+    {
+     "id": "props",
+     "label": {
+      "fr": "Propriétés",
+      "en": "Properties"
+     },
+     "fields": [
+      {
+       "id": "supplier",
+       "label": {
+        "fr": "Fournisseur",
+        "en": "Supplier"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "string",
+       "max_length": 200
+      },
+      {
+       "id": "sds_reference",
+       "label": {
+        "fr": "Référence FDS",
+        "en": "SDS reference"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "string",
+       "max_length": 200
+      },
+      {
+       "id": "density",
+       "label": {
+        "fr": "Masse volumique",
+        "en": "Density"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "kg/L",
+       "min": 0.0,
+       "max": null
+      },
+      {
+       "id": "purity",
+       "label": {
+        "fr": "Pureté (fraction massique)",
+        "en": "Purity"
+       },
+       "help": null,
+       "required": true,
+       "summary": false,
+       "suggested": null,
+       "type": "number",
+       "min": 0.0,
+       "max": 1.0
+      },
+      {
+       "id": "molar_mass",
+       "label": {
+        "fr": "Masse molaire",
+        "en": "Molar mass"
+       },
+       "help": null,
+       "required": false,
+       "summary": false,
+       "suggested": null,
+       "type": "quantity",
+       "unit": "g/mol",
+       "min": 0.0,
+       "max": null
+      }
+     ]
+    }
+   ],
+   "composition_groups": []
+  }
+ ]
+}

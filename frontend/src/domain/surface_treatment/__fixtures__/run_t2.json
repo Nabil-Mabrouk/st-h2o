@@ -1,0 +1,764 @@
+{
+ "id": 1,
+ "created_at": "2026-11-29T12:07:31",
+ "status": "ok",
+ "revision": 14,
+ "engine_version": "0.1.0",
+ "input_hash": "98d977924b6dc0be9d14c0e90cb8bb8c550fcab283d06055548872f542b72bfa",
+ "duration_ms": 1,
+ "is_current": true,
+ "domain_id": "surface_treatment",
+ "result": {
+  "status": "ok",
+  "diagnostics": [],
+  "assumptions": [
+   {
+    "code": "DEFAULT_TRACKED_SPECIES",
+    "severity": "info",
+    "message": "Espèces suivies non précisées : toutes les espèces conservatives des bains sont calculées.",
+    "refs": [
+     {
+      "kind": "project",
+      "id": 1,
+      "field": "tracked_species"
+     }
+    ],
+    "data": {},
+    "blocks": null
+   },
+   {
+    "code": "ASSUMED_DRY_PARTS_IN",
+    "severity": "info",
+    "message": "Les pièces entrent sèches dans la première étape de chaque gamme.",
+    "refs": [
+     {
+      "kind": "sequence",
+      "id": 1,
+      "field": null
+     }
+    ],
+    "data": {},
+    "blocks": null
+   },
+   {
+    "code": "ASSUMED_CLEAN_WATER",
+    "severity": "info",
+    "message": "Teneur de l'eau d'appoint non renseignée pour une espèce suivie : 0 g/L.",
+    "refs": [
+     {
+      "kind": "node",
+      "id": 1,
+      "field": null
+     }
+    ],
+    "data": {},
+    "blocks": null
+   }
+  ],
+  "checks": [
+   {
+    "name": "balance:node:3",
+    "value": 0.0,
+    "tolerance": 2.65e-07,
+    "passed": true,
+    "refs": [
+     {
+      "kind": "node",
+      "id": 3,
+      "field": null
+     }
+    ]
+   },
+   {
+    "name": "balance:node:4",
+    "value": 0.0,
+    "tolerance": 2.65e-07,
+    "passed": true,
+    "refs": [
+     {
+      "kind": "node",
+      "id": 4,
+      "field": null
+     }
+    ]
+   },
+   {
+    "name": "balance:node:5",
+    "value": 0.0,
+    "tolerance": 2.65e-07,
+    "passed": true,
+    "refs": [
+     {
+      "kind": "node",
+      "id": 5,
+      "field": null
+     }
+    ]
+   },
+   {
+    "name": "balance:global",
+    "value": 0.0,
+    "tolerance": 2.65e-07,
+    "passed": true,
+    "refs": []
+   },
+   {
+    "name": "Cl-:transport:node:4",
+    "value": 0.0,
+    "tolerance": 6.000000000000001e-07,
+    "passed": true,
+    "refs": [
+     {
+      "kind": "node",
+      "id": 4,
+      "field": null
+     }
+    ]
+   },
+   {
+    "name": "Cl-:transport:node:5",
+    "value": 0.0,
+    "tolerance": 6.000000000000001e-07,
+    "passed": true,
+    "refs": [
+     {
+      "kind": "node",
+      "id": 5,
+      "field": null
+     }
+    ]
+   },
+   {
+    "name": "Cl-:transport:global",
+    "value": 0.0,
+    "tolerance": 6.000000000000001e-07,
+    "passed": true,
+    "refs": []
+   }
+  ],
+  "results": {
+   "units": {
+    "flow": "L/h",
+    "concentration": "g/L",
+    "mass_flux": "g/h",
+    "annual_volume": "L/an",
+    "annual_mass": "g/an",
+    "equivalents": "eq/h"
+   },
+   "species": [
+    {
+     "id": 1,
+     "key": "Cl-",
+     "charge": -1,
+     "molar_mass": 35.45
+    }
+   ],
+   "tanks": [
+    {
+     "node_id": 3,
+     "name": "P",
+     "type": "PROCESS_BATH",
+     "inflows": [
+      {
+       "id": "e1",
+       "kind": "MAKEUP",
+       "source": {
+        "kind": "node",
+        "id": 1
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "e5",
+       "kind": "TRANSFER",
+       "source": {
+        "kind": "node",
+        "id": 4
+       },
+       "flow": 10.0
+      }
+     ],
+     "outflows": [
+      {
+       "id": "d1.0",
+       "kind": "DRAG_OUT",
+       "target": {
+        "kind": "node",
+        "id": 4
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "v3",
+       "kind": "EVAPORATION",
+       "target": {
+        "kind": "boundary",
+        "id": "ATMOSPHERE"
+       },
+       "flow": 10.0
+      }
+     ],
+     "evaporation": {
+      "value": 10.0,
+      "origin": "entered"
+     },
+     "concentrations": {
+      "Cl-": {
+       "value": 40.0,
+       "origin": "fixed"
+      }
+     }
+    },
+    {
+     "node_id": 4,
+     "name": "R1",
+     "type": "RINSE",
+     "inflows": [
+      {
+       "id": "d1.0",
+       "kind": "DRAG_OUT",
+       "source": {
+        "kind": "node",
+        "id": 3
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "e3",
+       "kind": "OVERFLOW",
+       "source": {
+        "kind": "node",
+        "id": 5
+       },
+       "flow": 200.0
+      }
+     ],
+     "outflows": [
+      {
+       "id": "d1.1",
+       "kind": "DRAG_OUT",
+       "target": {
+        "kind": "node",
+        "id": 5
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "e4",
+       "kind": "OVERFLOW",
+       "target": {
+        "kind": "node",
+        "id": 2
+       },
+       "flow": 190.0
+      },
+      {
+       "id": "e5",
+       "kind": "TRANSFER",
+       "target": {
+        "kind": "node",
+        "id": 3
+       },
+       "flow": 10.0
+      }
+     ],
+     "evaporation": {
+      "value": 0.0,
+      "origin": "entered"
+     },
+     "concentrations": {
+      "Cl-": {
+       "value": 2.984384037015616,
+       "origin": "computed"
+      }
+     }
+    },
+    {
+     "node_id": 5,
+     "name": "R2",
+     "type": "RINSE",
+     "inflows": [
+      {
+       "id": "d1.1",
+       "kind": "DRAG_OUT",
+       "source": {
+        "kind": "node",
+        "id": 4
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "e2",
+       "kind": "MAKEUP",
+       "source": {
+        "kind": "node",
+        "id": 1
+       },
+       "flow": 200.0
+      }
+     ],
+     "outflows": [
+      {
+       "id": "d1.2",
+       "kind": "DRAG_OUT",
+       "target": {
+        "kind": "boundary",
+        "id": "PIECES_OUT"
+       },
+       "flow": 15.0
+      },
+      {
+       "id": "e3",
+       "kind": "OVERFLOW",
+       "target": {
+        "kind": "node",
+        "id": 4
+       },
+       "flow": 200.0
+      }
+     ],
+     "evaporation": {
+      "value": 0.0,
+      "origin": "entered"
+     },
+     "concentrations": {
+      "Cl-": {
+       "value": 0.20821283979178715,
+       "origin": "computed"
+      }
+     }
+    }
+   ],
+   "flows": [
+    {
+     "id": "d1.0",
+     "kind": "DRAG_OUT",
+     "source": {
+      "kind": "node",
+      "id": 3
+     },
+     "target": {
+      "kind": "node",
+      "id": 4
+     },
+     "flow": 15.0,
+     "mass_flux": {
+      "Cl-": 600.0
+     },
+     "origin": {
+      "sequence_id": 1,
+      "step_index": 0
+     }
+    },
+    {
+     "id": "d1.1",
+     "kind": "DRAG_OUT",
+     "source": {
+      "kind": "node",
+      "id": 4
+     },
+     "target": {
+      "kind": "node",
+      "id": 5
+     },
+     "flow": 15.0,
+     "mass_flux": {
+      "Cl-": 44.76576055523424
+     },
+     "origin": {
+      "sequence_id": 1,
+      "step_index": 1
+     }
+    },
+    {
+     "id": "d1.2",
+     "kind": "DRAG_OUT",
+     "source": {
+      "kind": "node",
+      "id": 5
+     },
+     "target": {
+      "kind": "boundary",
+      "id": "PIECES_OUT"
+     },
+     "flow": 15.0,
+     "mass_flux": {
+      "Cl-": 3.123192596876807
+     },
+     "origin": {
+      "sequence_id": 1,
+      "step_index": 2
+     }
+    },
+    {
+     "id": "e1",
+     "kind": "MAKEUP",
+     "source": {
+      "kind": "node",
+      "id": 1
+     },
+     "target": {
+      "kind": "node",
+      "id": 3
+     },
+     "flow": 15.0,
+     "mass_flux": {
+      "Cl-": 0.0
+     },
+     "origin": null
+    },
+    {
+     "id": "e2",
+     "kind": "MAKEUP",
+     "source": {
+      "kind": "node",
+      "id": 1
+     },
+     "target": {
+      "kind": "node",
+      "id": 5
+     },
+     "flow": 200.0,
+     "mass_flux": {
+      "Cl-": 0.0
+     },
+     "origin": null
+    },
+    {
+     "id": "e3",
+     "kind": "OVERFLOW",
+     "source": {
+      "kind": "node",
+      "id": 5
+     },
+     "target": {
+      "kind": "node",
+      "id": 4
+     },
+     "flow": 200.0,
+     "mass_flux": {
+      "Cl-": 41.64256795835743
+     },
+     "origin": null
+    },
+    {
+     "id": "e4",
+     "kind": "OVERFLOW",
+     "source": {
+      "kind": "node",
+      "id": 4
+     },
+     "target": {
+      "kind": "node",
+      "id": 2
+     },
+     "flow": 190.0,
+     "mass_flux": {
+      "Cl-": 567.032967032967
+     },
+     "origin": null
+    },
+    {
+     "id": "e5",
+     "kind": "TRANSFER",
+     "source": {
+      "kind": "node",
+      "id": 4
+     },
+     "target": {
+      "kind": "node",
+      "id": 3
+     },
+     "flow": 10.0,
+     "mass_flux": {
+      "Cl-": 29.84384037015616
+     },
+     "origin": null
+    },
+    {
+     "id": "v3",
+     "kind": "EVAPORATION",
+     "source": {
+      "kind": "node",
+      "id": 3
+     },
+     "target": {
+      "kind": "boundary",
+      "id": "ATMOSPHERE"
+     },
+     "flow": 10.0,
+     "mass_flux": {},
+     "origin": null
+    }
+   ],
+   "baths": [
+    {
+     "node_id": 3,
+     "name": "P",
+     "chemical_demand": {
+      "Cl-": 570.1561596298438
+     },
+     "product_demand": {}
+    }
+   ],
+   "networks": [
+    {
+     "node_id": 2,
+     "name": "Réseau",
+     "category": "PHYSICO_CHEMICAL",
+     "flow": 190.0,
+     "mass_flux": {
+      "Cl-": 567.032967032967
+     },
+     "mean_concentration": {
+      "Cl-": 2.984384037015616
+     },
+     "equivalents": {
+      "cations": 0,
+      "anions": 15.995288209674667
+     }
+    }
+   ],
+   "pieces_out": {
+    "flow": 15.0,
+    "mass_flux": {
+     "Cl-": 3.123192596876807
+    }
+   },
+   "dumps": [],
+   "totals": {
+    "makeup": 215.0,
+    "evaporation": 10.0,
+    "to_networks": 190.0,
+    "pieces_out": 15.0,
+    "annual": {
+     "makeup": 860000.0,
+     "evaporation": 40000.0,
+     "to_networks": 760000.0,
+     "pieces_out": 60000.0
+    }
+   }
+  },
+  "meta": {
+   "engine_version": "0.1.0",
+   "domain_version": "1.0.0",
+   "input_hash": "98d977924b6dc0be9d14c0e90cb8bb8c550fcab283d06055548872f542b72bfa",
+   "revision": 14,
+   "duration_ms": 1
+  }
+ },
+ "inputs": {
+  "project": {
+   "id": 1,
+   "domain_id": "surface_treatment",
+   "name": "T2",
+   "properties": {
+    "operating_hours_per_year": 4000
+   }
+  },
+  "systems": [
+   {
+    "id": 1,
+    "type": "LINE",
+    "name": "Ligne 1",
+    "position": 0,
+    "properties": {}
+   }
+  ],
+  "nodes": [
+   {
+    "id": 1,
+    "type": "WATER_SOURCE",
+    "name": "Eau",
+    "system_id": null,
+    "position": 0,
+    "properties": {}
+   },
+   {
+    "id": 2,
+    "type": "NETWORK",
+    "name": "Réseau",
+    "system_id": null,
+    "position": 1,
+    "properties": {
+     "category": "PHYSICO_CHEMICAL"
+    }
+   },
+   {
+    "id": 3,
+    "type": "PROCESS_BATH",
+    "name": "P",
+    "system_id": 1,
+    "position": 0,
+    "properties": {
+     "level_control": "MAKEUP_AUTO",
+     "evaporation": {
+      "mode": "entered",
+      "value": 10
+     },
+     "components": [
+      {
+       "ion": 1,
+       "value": 40,
+       "basis": "G_PER_L_ION"
+      }
+     ]
+    }
+   },
+   {
+    "id": 4,
+    "type": "RINSE",
+    "name": "R1",
+    "system_id": 1,
+    "position": 1,
+    "properties": {
+     "level_control": "OVERFLOW",
+     "evaporation": {
+      "mode": "entered",
+      "value": 0
+     }
+    }
+   },
+   {
+    "id": 5,
+    "type": "RINSE",
+    "name": "R2",
+    "system_id": 1,
+    "position": 2,
+    "properties": {
+     "level_control": "OVERFLOW",
+     "evaporation": {
+      "mode": "entered",
+      "value": 0
+     }
+    }
+   }
+  ],
+  "edges": [
+   {
+    "id": 1,
+    "type": "MAKEUP",
+    "source_id": 1,
+    "target_id": 3,
+    "properties": {
+     "mode": "AUTO"
+    }
+   },
+   {
+    "id": 2,
+    "type": "MAKEUP",
+    "source_id": 1,
+    "target_id": 5,
+    "properties": {
+     "mode": "FIXED",
+     "flow": 200
+    }
+   },
+   {
+    "id": 3,
+    "type": "OVERFLOW",
+    "source_id": 5,
+    "target_id": 4,
+    "properties": {}
+   },
+   {
+    "id": 4,
+    "type": "OVERFLOW",
+    "source_id": 4,
+    "target_id": 2,
+    "properties": {}
+   },
+   {
+    "id": 5,
+    "type": "TRANSFER",
+    "source_id": 4,
+    "target_id": 3,
+    "properties": {
+     "mode": "FIXED",
+     "flow": 10
+    }
+   }
+  ],
+  "sequences": [
+   {
+    "id": 1,
+    "system_id": 1,
+    "name": "Gamme",
+    "position": 0,
+    "properties": {
+     "production_rate": 50,
+     "drag_out": 0.3
+    },
+    "steps": [
+     {
+      "id": 1,
+      "position": 0,
+      "node_id": 3,
+      "properties": {}
+     },
+     {
+      "id": 2,
+      "position": 1,
+      "node_id": 4,
+      "properties": {}
+     },
+     {
+      "id": 3,
+      "position": 2,
+      "node_id": 5,
+      "properties": {}
+     }
+    ]
+   }
+  ],
+  "library": [
+   {
+    "id": 1,
+    "library_id": "ions",
+    "key": "Cl-",
+    "name": "Chlorure",
+    "properties": {
+     "charge": -1,
+     "molar_mass": 35.45,
+     "conservative": true
+    },
+    "components": []
+   }
+  ],
+  "resolved": {
+   "3": {
+    "evaporation": {
+     "value": 10.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   },
+   "4": {
+    "evaporation": {
+     "value": 0.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   },
+   "5": {
+    "evaporation": {
+     "value": 0.0,
+     "unit": "L/h",
+     "origin": "entered",
+     "missing": [],
+     "assumptions": [],
+     "diagnostics": [],
+     "inputs": {}
+    }
+   }
+  }
+ }
+}

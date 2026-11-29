@@ -27,7 +27,6 @@ LEXICON: tuple[str, ...] = (
     "rinse",
     "drag",
     "drag_out",
-    "overflow",
     "evaporation",
     "reagent",
     "surface_treatment",

@@ -68,14 +68,17 @@ Légende : `[ ]` à faire · `[~]` en cours · `[x]` fait.
 
 ## Phase 4 — Interface V1
 
-- [ ] `qcore/types.ts`, `api.ts`, `RequireUser.tsx`, `registry.tsx`.
-- [ ] `qcore/fields/*`, dont `ComputedFieldInput` ; `FieldGroupTabs` et les
+- [x] `qcore/types.ts`, `api.ts`, `RequireUser.tsx`, `registry.tsx`.
+- [x] `qcore/fields/*`, dont `ComputedFieldInput` ; `FieldGroupTabs` et les
       inspecteurs.
-- [ ] Pages : liste, étude, run, bibliothèque.
-- [ ] Vues : `SYNOPTIC`, `SEQUENCES`, `TABLES`, `LIBRARY`, `RESULTS`.
-- [ ] TS : `index.ts`, `BathCompositionEditor`, `ResultsReport`.
-- [ ] `routes.tsx`, `Navbar.tsx`, clés `qcore.*` dans `common.json` (fr, en).
-- [ ] Tests Vitest (qcore 8.4, §10.5), dont `architecture.test.ts`.
+- [x] Pages : liste, étude, run, bibliothèque.
+- [x] Vues : `SYNOPTIC`, `SEQUENCES`, `TABLES`, `LIBRARY`, `RESULTS`.
+- [x] TS : `index.ts`, `BathCompositionEditor`, `ResultsReport`.
+- [x] `routes.tsx` (pages chargées à la demande, `registrations.ts`),
+      `Navbar.tsx`, clés `qcore.*` dans `common.json` (fr, en).
+- [x] Tests Vitest (qcore 8.4, §10.5), dont `architecture.test.ts`.
+- [ ] Recette dans un navigateur, sur le serveur : saisir T2 dans
+      l'interface et retrouver les valeurs du §11.2 dans les résultats.
 
 **Sortie** : T2 se saisit et se lit de bout en bout dans l'interface.
 `typecheck`, `test` et `build` passent.

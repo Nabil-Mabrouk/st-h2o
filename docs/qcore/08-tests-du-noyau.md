@@ -84,19 +84,16 @@ Propriétés vérifiées sur des réseaux générés aléatoirement (graine fixe
 
 ## 8.4 Tests de l'interface générique
 
-Avec Vitest et Testing Library :
+Avec Vitest et Testing Library, sur le manifeste de démonstration de
+`qcore/testing.tsx` (vocabulaire neutre, comme `demo_domain.py`) :
 
-- `FieldInput` : un champ vide reste absent du `PATCH`, et n'envoie jamais
-  0.
-- `ComputedFieldInput` : affichage des trois modes, des données manquantes et
-  des paramètres utilisés.
-- `CollectionEditor` : ajout, retrait, réordonnancement.
-- Vue `TABLES` : la modification groupée envoie un seul
-  `PATCH /projects/{pid}/nodes`.
-- Vue `RESULTS` : un statut sans résultat n'affiche aucun chiffre ; le
-  bandeau « périmé » s'affiche ; un diagnostic ouvre l'inspecteur ciblé.
-- Les routes de `routes.tsx` sont montées : on étend le modèle de
-  `App.domainRoutes.test.tsx`.
+| Fichier | Vérifie |
+|---|---|
+| `qcore/fields/fields.test.tsx` | `FieldInput` : un champ vidé est envoyé à `null` (absent), jamais à 0 ; un champ non touché n'est pas dans le `PATCH` ; virgule décimale ; champ requis marqué ; une 422 s'affiche sur le champ et le brouillon est gardé. `ComputedFieldInput` : trois modes, données manquantes nommées, paramètres utilisés, retour au calcul = absent. `CollectionEditor` : ajout, retrait, réordonnancement, collection vide = absente. |
+| `qcore/views/views.test.tsx` | Vue `TABLES` : colonnes déclarées ; la modification groupée envoie un seul `PATCH /projects/{pid}/nodes?expected_revision=…`. Vue `RESULTS` : un statut bloquant n'affiche aucun chiffre ; rendu JSON sans composant de domaine ; bandeau « périmé » ; un diagnostic désigne l'objet et le champ cités. |
+| `qcore/pages/pages.test.tsx` | `ProjectPage` avec une API simulée : onglets du manifeste ; un diagnostic ouvre l'inspecteur sur le nœud et met le champ en évidence ; 409 de révision → bandeau « modifiée ailleurs » et brouillon gardé ; 409 de suppression → références listées ; 404 → « introuvable ». |
+| `domain/routes.test.tsx` | Les routes de `routes.tsx` sont montées dans le shell (modèle de `App.domainRoutes.test.tsx`) ; sans compte connecté, renvoi vers `/login`. |
+| `qcore/architecture.test.ts` | Règles de dépendance de qcore 2.4 côté interface (8.3). |
 
 ## 8.5 Avant chaque commit
 

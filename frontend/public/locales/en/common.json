@@ -278,5 +278,192 @@
       "lifecycle": "Lifecycle",
       "maintenance": "Maintenance"
     }
+  },
+  "qcore": {
+    "nav": {
+      "projects": "Projects",
+      "library": "Library"
+    },
+    "actions": "Actions",
+    "add": "Add",
+    "breadcrumb": "Breadcrumb",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirmDelete": "Delete this item permanently?",
+    "delete": "Delete",
+    "edit": "Edit",
+    "inspector": "Inspector",
+    "libraryItemRef": "Library item #{{id}}: see the Library tab.",
+    "loading": "Loading…",
+    "moveDown": "Move down",
+    "moveUp": "Move up",
+    "name": "Name",
+    "networkError": "The server cannot be reached. Please retry.",
+    "notFound": "Object not found.",
+    "referencedDelete": "Deletion refused: the item is still in use. Remove these references first:",
+    "reload": "Reload",
+    "remove": "Remove",
+    "revision": "revision {{revision}}",
+    "save": "Save",
+    "saving": "Saving…",
+    "staleRevision": "This project was modified elsewhere. Reload before going on.",
+    "unsaved": "Unsaved changes",
+    "views": "Views",
+    "view": {
+      "SYNOPTIC": "Overview",
+      "SEQUENCES": "Sequences",
+      "TABLES": "Tables",
+      "LIBRARY": "Library",
+      "RESULTS": "Results",
+      "GRAPH": "Graph"
+    },
+    "kind": {
+      "project": "Project",
+      "system": "System",
+      "node": "Node",
+      "edge": "Link",
+      "sequence": "Sequence",
+      "step": "Step",
+      "library_item": "Library item",
+      "composition": "Composition"
+    },
+    "status": {
+      "ok": "Run succeeded",
+      "warning": "Run succeeded, with warnings",
+      "incomplete": "Incomplete data",
+      "inconsistent": "Inconsistent data",
+      "no_solution": "No solution",
+      "error": "Run error"
+    },
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "field": {
+      "yes": "Yes",
+      "no": "No",
+      "notANumber": "Invalid number",
+      "useSuggested": "Use the suggested value",
+      "requiredForRun": "Required for the run",
+      "search": "Search",
+      "unknownItem": "not found"
+    },
+    "collection": {
+      "add": "Add a row",
+      "empty": "No row."
+    },
+    "computed": {
+      "origin": {
+        "computed": "computed",
+        "entered": "entered",
+        "ignored": "ignored"
+      },
+      "mode": "mode",
+      "mode_computed": "Computed",
+      "mode_entered": "Entered",
+      "mode_ignored": "Ignored",
+      "unavailable": "cannot be computed",
+      "afterSave": "Resolved value shown after saving.",
+      "missing": "Missing data for the computation:",
+      "details": "Parameters used",
+      "assumptions": "Assumptions",
+      "ofProject": "project"
+    },
+    "project": {
+      "settings": "Project settings",
+      "notFound": "Project not found."
+    },
+    "projects": {
+      "title": "Projects",
+      "newName": "New project name",
+      "domain": "Domain",
+      "create": "Create project",
+      "empty": "No project yet.",
+      "updated": "Updated",
+      "lastRun": "Last run",
+      "confirmDelete": "Delete project “{{name}}” and all its runs?"
+    },
+    "system": {
+      "type": "System type",
+      "newName": "New system name"
+    },
+    "node": {
+      "type": "Type"
+    },
+    "synoptic": {
+      "outside": "Outside systems",
+      "emptySystem": "No node.",
+      "noSystem": "No system: create one.",
+      "orderHint": "The order of nodes in a system does not change the order of steps ({{sequences}})."
+    },
+    "edges": {
+      "title": "Links",
+      "empty": "No link.",
+      "source": "Source",
+      "target": "Target",
+      "type": "Type",
+      "fields": "Fields",
+      "sketch": "Link sketch"
+    },
+    "edge": {
+      "noFields": "This link type has no field."
+    },
+    "sequences": {
+      "noSteps": "No step."
+    },
+    "tables": {
+      "empty": "No row for this table.",
+      "none": "No table declared.",
+      "selectAll": "Select all",
+      "select": "Select",
+      "applyToSelection": "Apply to selection",
+      "column": "Column",
+      "value": "Value",
+      "apply": "Apply"
+    },
+    "library": {
+      "title": "Library",
+      "none": "No library.",
+      "empty": "No item.",
+      "newItem": "New item",
+      "components": "Components",
+      "component": "Component",
+      "coefficient": "Coefficient",
+      "source": "Data source",
+      "scope": "Scope",
+      "shared": "Shared",
+      "mine": "Personal",
+      "inUse": "Deletion refused, item used by:"
+    },
+    "results": {
+      "run": "Run",
+      "running": "Running…",
+      "none": "No run yet.",
+      "stale": "Stale result: the project changed since this run.",
+      "diagnostics": "Diagnostics",
+      "title": "Results",
+      "noFigures": "No figure is shown until blocking diagnostics are resolved.",
+      "assumptions": "Assumptions",
+      "noAssumptions": "No assumption.",
+      "checks": "Balance checks",
+      "checksOk": "all passed",
+      "checksFailed": "{{count}} failed",
+      "check": "Check",
+      "residual": "Residual",
+      "tolerance": "Tolerance",
+      "passed": "Passed",
+      "openRef": "Open",
+      "history": "Run history",
+      "current": "current",
+      "runMeta": "Run #{{id}} of {{date}} · revision {{revision}} · engine {{version}}"
+    },
+    "run": {
+      "title": "Run #{{id}}",
+      "backToProject": "Back to project",
+      "notFound": "Run not found.",
+      "inputs": "Frozen inputs",
+      "meta": "Metadata"
+    }
   }
 }

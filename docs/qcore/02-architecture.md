@@ -70,6 +70,7 @@ tests/domain/<domaine>/    tests de chaque domaine
 
 frontend/src/domain/
   routes.tsx               ← point d'entrée imposé : RACINE DE COMPOSITION côté interface
+  registrations.ts         import du index.ts de chaque domaine (chargé par routes.tsx)
   qcore/                   interface générique (qcore 7)
   <domaine>/               composants propres au domaine, index.ts d'enregistrement
 ```
@@ -81,7 +82,8 @@ frontend/src/domain/
 2. Un domaine importe qcore, jamais un autre domaine.
 3. Les domaines sont reliés au noyau uniquement dans les racines de
    composition : `app/domain/routers.py` (`registry.register(...)`) et
-   `frontend/src/domain/routes.tsx` (import de `<domaine>/index.ts`).
+   `frontend/src/domain/routes.tsx` et `registrations.ts` (import de
+   `<domaine>/index.ts`).
 4. Un solveur, une brique de calcul et une fonction de champ calculé sont des
    **fonctions pures**. Elles n'accèdent ni à la base, ni au réseau, ni à
    l'horloge, et se testent donc sans serveur.

@@ -60,7 +60,8 @@ frontend/src/domain/<domaine>/
   …                composants spécifiques (rapport de résultats, widgets)
 ```
 
-`routes.tsx` importe `<domaine>/index.ts`. Sans composant enregistré, le rendu
+Ajouter `import "./<domaine>";` à `frontend/src/domain/registrations.ts`
+(qcore 7.1). Sans composant enregistré, le rendu
 générique s'applique : un domaine peut fonctionner sans aucun code
 d'interface.
 

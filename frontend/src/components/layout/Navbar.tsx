@@ -40,6 +40,8 @@ export default function Navbar() {
         {project}
       </a>
       <div className="site-nav-links">
+        {user && <a href="/etudes">{t("qcore.nav.projects")}</a>}
+        {user && <a href="/bibliotheque">{t("qcore.nav.library")}</a>}
         {modules.tutorials && <a href="/learn">{t("nav.learn")}</a>}
         {user?.role === "admin" && <a href="/admin">{t("admin.nav")}</a>}
         {modules.i18n && (

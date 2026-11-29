@@ -7,30 +7,43 @@ ce que le domaine ajoute, dans `frontend/src/domain/surface_treatment/`.
 
 ## 10.1 Enregistrements
 
-`surface_treatment/index.ts` :
+`surface_treatment/index.ts`, importé par `frontend/src/domain/registrations.ts`
+(qcore 7.1) :
 
 ```ts
 registerDomainComponent("surface_treatment", "results", ResultsReport);
 registerFieldWidget("surface_treatment", "PROCESS_BATH.components", BathCompositionEditor);
+registerStepHint("surface_treatment", …);   // débit d'entraînement d'une étape (§10.3)
 ```
+
+Les textes propres au domaine (en-têtes du rapport, éditeur de composition)
+sont dans `surface_treatment/texts.ts`, en français et en anglais, comme ceux
+de la landing.
 
 ## 10.2 Composants
 
 **`BathCompositionEditor`** : tableau des composants d'un bain.
 
-- La base choisie détermine si l'on choisit un produit ou un ion.
+- La base choisie détermine si l'on choisit un produit ou un ion. Changer de
+  base retire la référence devenue sans objet (le produit pour une base en
+  espèce, l'espèce pour une base en produit).
 - La conversion en espèces est affichée, par exemple « Na⁺ 22,93 g/L ».
-  Elle est fournie par l'API ; l'interface ne refait pas le calcul.
+  Elle vient du dernier run : ce sont les concentrations d'origine
+  « consigne » (`fixed`) de la cuve dans `results.tanks`. L'interface ne
+  refait pas le calcul ; avant le premier run, l'éditeur indique que la
+  conversion s'affichera après un calcul.
+- Un bain sans composant est signalé (au moins une consigne est requise).
 
 **`ResultsReport`** :
 
-1. Tableau par bac : entrées et sorties par type, évaporation avec son
-   origine (calculée, saisie, ignorée), concentrations marquées « consigne »
-   ou « calculée ».
-2. Tableau des bains : demande chimique (g/h, et g/an si
-   `operating_hours_per_year` est renseigné), consommation de produit.
+1. Tableau par bac : entrées et sorties sommées par type, évaporation avec
+   son origine (calculée, saisie, ignorée), concentrations marquées
+   « consigne », « calculée » ou « indéterminée ».
+2. Tableau des bains : demande chimique par espèce (g/h, et g/an si
+   `operating_hours_per_year` est renseigné dans les entrées figées du run),
+   consommation de produit (g/h, avec le code du produit).
 3. Tableau par réseau : débit, flux et concentration moyenne par espèce,
-   équivalents.
+   équivalents (cations, anions).
 4. Sortie des pièces.
 5. Vidanges : volumes et masses annuels, présentés à part.
 6. Totaux d'eau : appoints, évaporation (horaire et annuelle), réseaux,
@@ -44,7 +57,7 @@ Les unités figurent dans les en-têtes. L'arrondi ne sert qu'à l'affichage
 | Vue | Usage dans le domaine |
 |---|---|
 | `SYNOPTIC` | Une colonne par ligne. Les bacs sont dans l'ordre physique. Les sources d'eau et les réseaux sont dans le bandeau hors système. Le panneau Liaisons sert aux appoints, surverses, pompages et vidanges. Un bandeau rappelle que l'ordre physique ne modifie pas les gammes. |
-| `SEQUENCES` | Gammes et étapes. Pour chaque étape, le débit d'entraînement `cadence × entraînement` (L/h) est affiché à titre d'aide. |
+| `SEQUENCES` | Gammes et étapes. Pour chaque étape, le débit d'entraînement `cadence × entraînement` (L/h) est affiché à titre d'aide (`registerStepHint`) ; l'entraînement propre à l'étape (`drag_out_override`) remplace celui de la gamme. |
 | `TABLES` | Tableau « Évaporation des cuves » (§8.8) : on règle tout l'atelier en une passe, et on applique une ventilation à une sélection de cuves. |
 | `LIBRARY` | Ions et produits. |
 | `RESULTS` | `ResultsReport`. |
@@ -79,10 +92,20 @@ Règles :
 
 ## 10.5 Tests
 
-- `ResultsReport` : rendu à partir d'un `RunResult` figé de T2
-  (`__fixtures__/run_t2.json`).
-- `BathCompositionEditor` : changer la base change le sélecteur.
-- Tableau d'évaporation : les colonnes déclarées sont présentes.
+Dans `surface_treatment/surface_treatment.test.tsx`, sur des fixtures
+produites par l'API réelle (`__fixtures__/run_t2.json`, `project_t2.json`,
+et `manifest.json`, export du manifeste) :
+
+- `ResultsReport` : rendu à partir du run figé de T2 (2,984 g/L dans R1,
+  567 g/h et 190 L/h au réseau, 570,2 g/h de demande, g/an affichés,
+  215 L/h d'appoints) ; enregistrements du domaine présents.
+- `BathCompositionEditor` : changer la base change le sélecteur et retire la
+  référence sans objet ; la conversion vient du dernier run.
+- Tableau d'évaporation : les colonnes déclarées sont présentes, une ligne
+  par cuve.
+
+Les fixtures se régénèrent en rejouant T2 par l'API (comme
+`test_api_end_to_end.py`) si le format des résultats change.
 - Landing (`pages/Landing.test.tsx`) : sections présentes, valeurs de T2/T3
   affichées, bascule FR/EN, envoi de la capture à `POST /leads`, même
   structure de contenu dans les deux langues.

@@ -16,7 +16,7 @@ l'application de ce dépôt (st-h2o).
 | Partie | Statut |
 |---|---|
 | Spécification (chapitres 1 à 7) | Base à valider par un spécialiste procédé |
-| Réalisation (chapitres 8 à 11) | Moteur réalisé (phase 2), API et persistance (phase 3) : T1 à T13 passent, T2 aussi par l'API. Décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
+| Réalisation (chapitres 8 à 11) | Moteur réalisé (phase 2), API et persistance (phase 3), interface V1 (phase 4) : T1 à T13 passent, T2 aussi par l'API, et le rapport de T2 est vérifié par les tests de l'interface. Décisions de calcul **provisoires** ([`decisions.md`](./decisions.md)) |
 
 Les mots **doit**, **devrait** et **à confirmer** désignent une exigence, une
 recommandation, et un point que les sources ne permettent pas de trancher.
@@ -47,7 +47,7 @@ documentation du noyau.
 | Emplacement | Contenu |
 |---|---|
 | `app/domain/surface_treatment/` | `manifest.py`, `lexicon.py`, `chemistry.py`, `evaporation.py`, `compile.py`, `hydraulics.py`, `mass_balance.py`, `solver.py`, `data/chemical_library.json` |
-| `frontend/src/domain/surface_treatment/` | `index.ts`, `BathCompositionEditor.tsx`, `ResultsReport.tsx` |
+| `frontend/src/domain/surface_treatment/` | `index.ts`, `BathCompositionEditor.tsx`, `ResultsReport.tsx`, `texts.ts`, `surface_treatment.test.tsx`, `__fixtures__/` |
 | `tests/domain/surface_treatment/` | §11.1 |
 
 ## Lexique du domaine
@@ -58,7 +58,7 @@ identique à ce fichier.
 
 | Français | Code et anglais |
 |---|---|
-| bac, cuve, bain, rinçage, gamme, entraînement, surverse, évaporation, vidange, effluent, réactif, ion, dissociation, stœchiométrie, traitement de surface | `tank`, `bath`, `rinse`, `drag`, `drag_out`, `overflow`, `evaporation`, `effluent`, `reagent`, `ion`, `surface_treatment`, `PROCESS_BATH`, `RINSE`, `WATER_SOURCE`, `PIECES_OUT` |
+| bac, cuve, bain, rinçage, gamme, entraînement, surverse, évaporation, vidange, effluent, réactif, ion, dissociation, stœchiométrie, traitement de surface | `tank`, `bath`, `rinse`, `drag`, `drag_out`, `evaporation`, `effluent`, `reagent`, `ion`, `surface_treatment`, `PROCESS_BATH`, `RINSE`, `WATER_SOURCE`, `PIECES_OUT` |
 
 ## Origine et archives
 
