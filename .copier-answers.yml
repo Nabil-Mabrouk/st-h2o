@@ -1,7 +1,7 @@
 # Fichier géré par Copier — ne pas éditer à la main.
 # Il enregistre les réponses + la version du template (_commit, _src_path),
 # ce qui rend `copier update` possible (propagation des évolutions du template).
-_commit: 02a685f
+_commit: 32a81b0
 _src_path: /opt/gitsky/gitsky-v2/src/generator
 branding:
     font_family: Inter
@@ -31,7 +31,12 @@ modules:
     worker: true
 postgres_password: c73fed0f528732b84346a8cfc73685d9192151b00715ba10cbd4a4601b6395bbbdbc9484f59378a2834439504342d504f724e43ee04c21136bca4f0493f0239d
 project:
+    description: 'Décrivez vos bains, rinçages et gammes : st-h2o calcule débits,
+        concentrations ion par ion, réactifs et rejets vers la station.'
     domain: quantum-h2o.com
+    lang: fr
     name: st-h2o
+    tagline: Bilan eau et chimie des lignes de traitement de surface
+    title: st-h2o
 secret_key: 003bde1c4d2b95f40fc233ee9cc8c760533fe019351fbd5c6d28529f8cd245cca86056435c184c7b3da8c481da950a5e60752375b9f6e489302d24aed2c7ac02
 
